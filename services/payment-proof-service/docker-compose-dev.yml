@@ -1,0 +1,39 @@
+services:
+  mysql-payment-proof:
+    image: mysql:8.4
+    container_name: payment-proof-mysql-dev
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: payment_proof_db
+    ports:
+      - "3312:3306"
+    volumes:
+      - payment-proof-mysql-data:/var/lib/mysql
+    networks:
+      - payment-proof-net
+
+  payment-proof-service:
+    build: .
+    container_name: payment-proof-service-dev
+    restart: unless-stopped
+    ports:
+      - "8087:8087"
+    environment:
+      JWT_SECRET: miClaveSecretaSuperSegura1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ
+      SPRING_PROFILES_ACTIVE: dev
+      CONFIG_SERVER_URL: http://host.docker.internal:7071
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-payment-proof:3306/payment_proof_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=America/Lima&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
+      - mysql-payment-proof
+    networks:
+      - payment-proof-net
+
+volumes:
+  payment-proof-mysql-data:
+
+networks:
+  payment-proof-net:
+    driver: bridge

@@ -1,0 +1,74 @@
+server:
+  port: 8084
+
+spring:
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  datasource:
+    url: jdbc:mysql://localhost:3310/billing_db?useSSL=false&serverTimezone=America/Lima&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  cloud:
+    openfeign:
+      client:
+        config:
+          customer-service:
+            url: http://localhost:8082
+logging:
+  file:
+    path: ./logs
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:7081/eureka
+    fetch-registry: true
+    register-with-eureka: true
+
+minio:
+  endpoint: http://localhost:9000
+  accessKey: minioadmin
+  secretKey: minioadmin
+  bucket: facturas
+
+# NUEVO: exponer y habilitar circuit breakers
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,circuitbreakers
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      enabled: true
+    circuitbreakers:
+      enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+# NUEVO: configuración del circuit breaker
+resilience4j:
+  circuitbreaker:
+    instances:
+      customerService:
+        sliding-window-size: 3
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+        register-health-indicator: true
+jwt:
+  secret: ${JWT_SECRET}

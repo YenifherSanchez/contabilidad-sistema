@@ -1,0 +1,12 @@
+com\contabilidad\clientportal\config\FeignConfig.class
+com\contabilidad\clientportal\client\CustomerClient.class
+com\contabilidad\clientportal\ClientPortalServiceApplication.class
+com\contabilidad\clientportal\client\BillingClient.class
+com\contabilidad\clientportal\security\ServiceTokenProvider.class
+com\contabilidad\clientportal\controller\PortalController.class
+com\contabilidad\clientportal\security\JwtAuthenticationFilter.class
+com\contabilidad\clientportal\client\PaymentProofClient.class
+com\contabilidad\clientportal\dto\CustomerResponse.class
+com\contabilidad\clientportal\dto\FacturaResponse.class
+com\contabilidad\clientportal\security\JwtUtil.class
+com\contabilidad\clientportal\config\SecurityConfig.class

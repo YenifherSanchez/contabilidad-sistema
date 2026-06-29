@@ -1,0 +1,3 @@
+INSERT IGNORE INTO users (email,password_hash,rol,enabled) VALUES ('admin@empresa.com','$2a$10$ewYU8Ag/bPaWCHHNl4EEVu2Fh5yzJaRoNFwjLTZk5W6z.wiRRNicG','ADMIN',1);
+INSERT IGNORE INTO users (email,password_hash,rol,enabled) VALUES ('user@empresa.com','$2a$10$ewYU8Ag/bPaWCHHNl4EEVu2Fh5yzJaRoNFwjLTZk5W6z.wiRRNicG','USUARIO',1);
+INSERT IGNORE INTO users (email,password_hash,rol,enabled) VALUES ('contador@empresa.com','$2a$10$ewYU8Ag/bPaWCHHNl4EEVu2Fh5yzJaRoNFwjLTZk5W6z.wiRRNicG','CONTADOR',1);

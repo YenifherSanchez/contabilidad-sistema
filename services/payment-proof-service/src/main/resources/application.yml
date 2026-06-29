@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: payment-proof-service
+  config:
+    import: optional:configserver:http://localhost:7071
+  profiles:
+    active: dev

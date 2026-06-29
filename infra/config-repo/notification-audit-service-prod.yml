@@ -1,0 +1,60 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: notification-audit-service
+
+  datasource:
+    url: jdbc:mysql://mysql-notification-prod:3306/notification_audit_db?useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root_notification_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  rabbitmq:
+    host: rabbitmq-prod
+    port: 5672
+    username: guest
+    password: guest
+
+  mail:
+    host: mailhog
+    port: 1025
+    username:
+    password:
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://registry-server-prod:7081/eureka
+    fetch-registry: true
+    register-with-eureka: true
+
+rabbitmq:
+  queue:
+    notifications: notifications.queue
+    audit: audit.queue
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true

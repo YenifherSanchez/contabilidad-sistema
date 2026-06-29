@@ -1,0 +1,109 @@
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  color-scheme: light;
+  background-color: #f0f2f5;
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+
+/* ── CORRECCIÓN: Hacer visible el perfil/usuario en el header ── */
+/* Asegurar que el texto del toolbar sea visible */
+.mat-toolbar {
+  color: #ffffff !important; /* Blanco para mejor contraste */
+}
+
+.mat-toolbar .mat-mdc-button,
+.mat-toolbar .mat-mdc-icon-button {
+  color: #ffffff !important;
+}
+
+/* Si usas un badge o indicador de usuario */
+.user-profile-text,
+.user-email-display {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+/* Para el menú de usuario si tiene fondo oscuro */
+.mat-menu-panel {
+  background: #ffffff !important;
+}
+
+.mat-menu-item {
+  color: #1a1a2e !important;
+}
+
+.mat-menu-item:hover {
+  background: #f5f7ff !important;
+}
+
+/* Asegurar que el texto en el header del toolbar sea visible */
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+/* Estilo específico para el email en el toolbar */
+.toolbar-email {
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-weight: 400;
+  margin-right: 8px;
+}
+
+/* Resto de estilos... */
+h1, h2, h3 {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+mat-card {
+  border-radius: 12px !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08) !important;
+  border: 1px solid #e8eaf0 !important;
+}
+
+.mat-mdc-header-row {
+  background-color: #f8f9fc !important;
+}
+
+.mat-mdc-header-cell {
+  color: #5c6b8a !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid #e8eaf0 !important;
+}
+
+.mat-mdc-row:hover {
+  background-color: #f5f7ff !important;
+  transition: background 0.15s ease;
+}
+
+.mat-mdc-cell {
+  color: #2d3748 !important;
+  font-size: 0.875rem !important;
+  border-bottom: 1px solid #f0f2f5 !important;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f0f2f5; }
+::-webkit-scrollbar-thumb { background: #c5cae9; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9fa8da; }

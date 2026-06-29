@@ -1,0 +1,2 @@
+ALTER TABLE clientes ADD COLUMN activo BOOLEAN DEFAULT TRUE;
+UPDATE clientes SET activo = TRUE WHERE activo IS NULL;

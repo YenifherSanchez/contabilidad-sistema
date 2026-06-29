@@ -1,0 +1,25 @@
+server:
+  port: 7081
+
+spring:
+  application:
+    name: registry-server
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:7071}"
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false   # ✅ NO registrarse a sí mismo
+    fetch-registry: false         # ✅ NO obtener registro de otros
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    wait-time-in-ms-when-sync-empty: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

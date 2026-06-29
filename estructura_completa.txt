@@ -1,0 +1,1454 @@
+Listado de rutas de carpetas para el volumen Nuevo vol
+El número de serie del volumen es 000000E3 E820:C530
+E:.
+¦   .env
+¦   estructura_completa.txt
+¦   
++---.github
+¦   +---java-upgrade
+¦   ¦   ¦   .gitignore
+¦   ¦   ¦   
+¦   ¦   +---hooks
+¦   ¦       +---scripts
+¦   ¦               recordToolUse.ps1
+¦   ¦               recordToolUse.sh
+¦   ¦               
+¦   +---modernize
+¦       +---java-upgrade
+¦           ¦   .gitignore
+¦           ¦   
+¦           +---20260615155239
+¦           ¦   +---logs
+¦           ¦           0.log
+¦           ¦           
+¦           +---hooks
+¦               +---scripts
+¦                       recordToolUse.ps1
+¦                       recordToolUse.sh
+¦                       
++---infra
+¦   ¦   .env
+¦   ¦   docker-compose-prod.yml
+¦   ¦   docker-compose.yml
+¦   ¦   
+¦   +---config-repo
+¦   ¦       accounting-service-dev.yml
+¦   ¦       accounting-service-prod.yml
+¦   ¦       auth-service-dev.yml
+¦   ¦       auth-service-prod.yml
+¦   ¦       billing-document-service-dev.yml
+¦   ¦       billing-document-service-prod.yml
+¦   ¦       client-portal-service-dev.yml
+¦   ¦       customer-service-dev.yml
+¦   ¦       customer-service-prod.yml
+¦   ¦       notification-audit-service-dev.yml
+¦   ¦       notification-audit-service-prod.yml
+¦   ¦       payment-proof-service-dev.yml
+¦   ¦       
+¦   +---config-server
+¦   ¦   ¦   .gitattributes
+¦   ¦   ¦   .gitignore
+¦   ¦   ¦   Dockerfile
+¦   ¦   ¦   HELP.md
+¦   ¦   ¦   mvnw
+¦   ¦   ¦   mvnw.cmd
+¦   ¦   ¦   pom.xml
+¦   ¦   ¦   
+¦   ¦   +---.github
+¦   ¦   ¦   +---java-upgrade
+¦   ¦   ¦       ¦   .gitignore
+¦   ¦   ¦       ¦   
+¦   ¦   ¦       +---hooks
+¦   ¦   ¦           +---scripts
+¦   ¦   ¦                   recordToolUse.ps1
+¦   ¦   ¦                   recordToolUse.sh
+¦   ¦   ¦                   
+¦   ¦   +---.mvn
+¦   ¦   ¦   +---wrapper
+¦   ¦   ¦           maven-wrapper.properties
+¦   ¦   ¦           
+¦   ¦   +---.vscode
+¦   ¦   +---src
+¦   ¦   ¦   +---main
+¦   ¦   ¦   ¦   +---java
+¦   ¦   ¦   ¦   ¦   +---com
+¦   ¦   ¦   ¦   ¦       +---contabilidad
+¦   ¦   ¦   ¦   ¦           +---configserver
+¦   ¦   ¦   ¦   ¦                   ConfigServerApplication.java
+¦   ¦   ¦   ¦   ¦                   
+¦   ¦   ¦   ¦   +---resources
+¦   ¦   ¦   ¦           application.yml
+¦   ¦   ¦   ¦           
+¦   ¦   ¦   +---test
+¦   ¦   ¦       +---java
+¦   ¦   ¦           +---com
+¦   ¦   ¦               +---contabilidad
+¦   ¦   ¦                   +---configserver
+¦   ¦   ¦                           ConfigServerApplicationTests.java
+¦   ¦   ¦                           
+¦   ¦   +---target
+¦   ¦       +---classes
+¦   ¦       ¦   ¦   application.yml
+¦   ¦       ¦   ¦   
+¦   ¦       ¦   +---com
+¦   ¦       ¦       +---contabilidad
+¦   ¦       ¦           +---configserver
+¦   ¦       ¦                   ConfigServerApplication.class
+¦   ¦       ¦                   
+¦   ¦       +---generated-sources
+¦   ¦       ¦   +---annotations
+¦   ¦       +---generated-test-sources
+¦   ¦       ¦   +---test-annotations
+¦   ¦       +---maven-status
+¦   ¦       ¦   +---maven-compiler-plugin
+¦   ¦       ¦       +---compile
+¦   ¦       ¦       ¦   +---default-compile
+¦   ¦       ¦       ¦           createdFiles.lst
+¦   ¦       ¦       ¦           inputFiles.lst
+¦   ¦       ¦       ¦           
+¦   ¦       ¦       +---testCompile
+¦   ¦       ¦           +---default-testCompile
+¦   ¦       ¦                   createdFiles.lst
+¦   ¦       ¦                   inputFiles.lst
+¦   ¦       ¦                   
+¦   ¦       +---test-classes
+¦   ¦           +---com
+¦   ¦               +---contabilidad
+¦   ¦                   +---configserver
+¦   ¦                           ConfigServerApplicationTests.class
+¦   ¦                           
+¦   +---gateway
+¦   ¦   ¦   .gitattributes
+¦   ¦   ¦   .gitignore
+¦   ¦   ¦   Dockerfile
+¦   ¦   ¦   HELP.md
+¦   ¦   ¦   mvnw
+¦   ¦   ¦   mvnw.cmd
+¦   ¦   ¦   pom.xml
+¦   ¦   ¦   
+¦   ¦   +---.idea
+¦   ¦   ¦       .gitignore
+¦   ¦   ¦       compiler.xml
+¦   ¦   ¦       encodings.xml
+¦   ¦   ¦       jarRepositories.xml
+¦   ¦   ¦       misc.xml
+¦   ¦   ¦       vcs.xml
+¦   ¦   ¦       workspace.xml
+¦   ¦   ¦       
+¦   ¦   +---.mvn
+¦   ¦   ¦   +---wrapper
+¦   ¦   ¦           maven-wrapper.properties
+¦   ¦   ¦           
+¦   ¦   +---.vscode
+¦   ¦   ¦       NEWLY_CREATED_BY_SPRING_INITIALIZR
+¦   ¦   ¦       
+¦   ¦   +---src
+¦   ¦   ¦   +---main
+¦   ¦   ¦   ¦   +---java
+¦   ¦   ¦   ¦   ¦   +---com
+¦   ¦   ¦   ¦   ¦       +---contabilidad
+¦   ¦   ¦   ¦   ¦           +---gateway
+¦   ¦   ¦   ¦   ¦               ¦   GatewayApplication.java
+¦   ¦   ¦   ¦   ¦               ¦   
+¦   ¦   ¦   ¦   ¦               +---config
+¦   ¦   ¦   ¦   ¦                       SecurityConfig.java
+¦   ¦   ¦   ¦   ¦                       
+¦   ¦   ¦   ¦   +---resources
+¦   ¦   ¦   ¦           application.yml
+¦   ¦   ¦   ¦           
+¦   ¦   ¦   +---test
+¦   ¦   ¦       +---java
+¦   ¦   ¦           +---com
+¦   ¦   ¦               +---contabilidad
+¦   ¦   ¦                   +---gateway
+¦   ¦   ¦                           GatewayApplicationTests.java
+¦   ¦   ¦                           
+¦   ¦   +---target
+¦   ¦       +---classes
+¦   ¦       ¦   ¦   application.yml
+¦   ¦       ¦   ¦   
+¦   ¦       ¦   +---com
+¦   ¦       ¦       +---contabilidad
+¦   ¦       ¦           +---gateway
+¦   ¦       ¦               ¦   GatewayApplication.class
+¦   ¦       ¦               ¦   
+¦   ¦       ¦               +---config
+¦   ¦       ¦                       SecurityConfig.class
+¦   ¦       ¦                       
+¦   ¦       +---generated-sources
+¦   ¦       ¦   +---annotations
+¦   ¦       +---generated-test-sources
+¦   ¦       ¦   +---test-annotations
+¦   ¦       +---maven-status
+¦   ¦       ¦   +---maven-compiler-plugin
+¦   ¦       ¦       +---compile
+¦   ¦       ¦       ¦   +---default-compile
+¦   ¦       ¦       ¦           createdFiles.lst
+¦   ¦       ¦       ¦           inputFiles.lst
+¦   ¦       ¦       ¦           
+¦   ¦       ¦       +---testCompile
+¦   ¦       ¦           +---default-testCompile
+¦   ¦       ¦                   createdFiles.lst
+¦   ¦       ¦                   inputFiles.lst
+¦   ¦       ¦                   
+¦   ¦       +---test-classes
+¦   ¦           +---com
+¦   ¦               +---contabilidad
+¦   ¦                   +---gateway
+¦   ¦                           GatewayApplicationTests.class
+¦   ¦                           
+¦   +---registry-server
+¦       ¦   .gitattributes
+¦       ¦   .gitignore
+¦       ¦   Dockerfile
+¦       ¦   HELP.md
+¦       ¦   mvnw
+¦       ¦   mvnw.cmd
+¦       ¦   pom.xml
+¦       ¦   
+¦       +---.idea
+¦       ¦       .gitignore
+¦       ¦       compiler.xml
+¦       ¦       encodings.xml
+¦       ¦       jarRepositories.xml
+¦       ¦       misc.xml
+¦       ¦       vcs.xml
+¦       ¦       workspace.xml
+¦       ¦       
+¦       +---.mvn
+¦       ¦   +---wrapper
+¦       ¦           maven-wrapper.properties
+¦       ¦           
+¦       +---.vscode
+¦       ¦       NEWLY_CREATED_BY_SPRING_INITIALIZR
+¦       ¦       
+¦       +---src
+¦       ¦   +---main
+¦       ¦   ¦   +---java
+¦       ¦   ¦   ¦   +---com
+¦       ¦   ¦   ¦       +---contabilidad
+¦       ¦   ¦   ¦           +---registryserver
+¦       ¦   ¦   ¦                   RegistryServerApplication.java
+¦       ¦   ¦   ¦                   
+¦       ¦   ¦   +---resources
+¦       ¦   ¦           application.yml
+¦       ¦   ¦           
+¦       ¦   +---test
+¦       ¦       +---java
+¦       ¦           +---com
+¦       ¦               +---contabilidad
+¦       ¦                   +---registryserver
+¦       ¦                           RegistryServerApplicationTests.java
+¦       ¦                           
+¦       +---target
+¦           +---classes
+¦           ¦   ¦   application.yml
+¦           ¦   ¦   
+¦           ¦   +---com
+¦           ¦       +---contabilidad
+¦           ¦           +---registryserver
+¦           ¦                   RegistryServerApplication.class
+¦           ¦                   
+¦           +---generated-sources
+¦           ¦   +---annotations
+¦           +---generated-test-sources
+¦           ¦   +---test-annotations
+¦           +---maven-status
+¦           ¦   +---maven-compiler-plugin
+¦           ¦       +---compile
+¦           ¦       ¦   +---default-compile
+¦           ¦       ¦           createdFiles.lst
+¦           ¦       ¦           inputFiles.lst
+¦           ¦       ¦           
+¦           ¦       +---testCompile
+¦           ¦           +---default-testCompile
+¦           ¦                   createdFiles.lst
+¦           ¦                   inputFiles.lst
+¦           ¦                   
+¦           +---test-classes
+¦               +---com
+¦                   +---contabilidad
+¦                       +---registryserver
+¦                               RegistryServerApplicationTests.class
+¦                               
++---observability
+¦   ¦   docker-compose-dev.yml
+¦   ¦   docker-compose.yml
+¦   ¦   
+¦   +---grafana
+¦   ¦   +---provisioning
+¦   ¦       +---datasources
+¦   ¦               datasources.yml
+¦   ¦               
+¦   +---loki
+¦   ¦       loki-config.yaml
+¦   ¦       
+¦   +---prometheus
+¦   ¦       prometheus-dev.yml
+¦   ¦       prometheus.yml
+¦   ¦       
+¦   +---promtail
+¦           config.yml
+¦           promtail-config.yaml
+¦           
++---services
+    +---.idea
+    ¦       .gitignore
+    ¦       misc.xml
+    ¦       modules.xml
+    ¦       services.iml
+    ¦       workspace.xml
+    ¦       
+    +---accounting-service
+    ¦   ¦   .env
+    ¦   ¦   .gitattributes
+    ¦   ¦   .gitignore
+    ¦   ¦   docker-compose-dev.yml
+    ¦   ¦   docker-compose-prod.yml
+    ¦   ¦   Dockerfile
+    ¦   ¦   HELP.md
+    ¦   ¦   mvnw
+    ¦   ¦   mvnw.cmd
+    ¦   ¦   pom.xml
+    ¦   ¦   
+    ¦   +---.idea
+    ¦   ¦       .gitignore
+    ¦   ¦       compiler.xml
+    ¦   ¦       encodings.xml
+    ¦   ¦       jarRepositories.xml
+    ¦   ¦       misc.xml
+    ¦   ¦       vcs.xml
+    ¦   ¦       workspace.xml
+    ¦   ¦       
+    ¦   +---.mvn
+    ¦   ¦   +---wrapper
+    ¦   ¦           maven-wrapper.properties
+    ¦   ¦           
+    ¦   +---.vscode
+    ¦   ¦       NEWLY_CREATED_BY_SPRING_INITIALIZR
+    ¦   ¦       
+    ¦   +---logs
+    ¦   ¦       spring.log
+    ¦   ¦       spring.log.2026-06-02.0.gz
+    ¦   ¦       
+    ¦   +---src
+    ¦   ¦   +---main
+    ¦   ¦   ¦   +---java
+    ¦   ¦   ¦   ¦   +---com
+    ¦   ¦   ¦   ¦       +---contabilidad
+    ¦   ¦   ¦   ¦           +---accounting
+    ¦   ¦   ¦   ¦               ¦   AccountingServiceApplication.java
+    ¦   ¦   ¦   ¦               ¦   
+    ¦   ¦   ¦   ¦               +---client
+    ¦   ¦   ¦   ¦               ¦       BillingClient.java
+    ¦   ¦   ¦   ¦               ¦       CustomerClient.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---config
+    ¦   ¦   ¦   ¦               ¦       FeignConfig.java
+    ¦   ¦   ¦   ¦               ¦       OpenApiConfig.java
+    ¦   ¦   ¦   ¦               ¦       RabbitMQConfig.java
+    ¦   ¦   ¦   ¦               ¦       SecurityConfig.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---controller
+    ¦   ¦   ¦   ¦               ¦       CobroController.java
+    ¦   ¦   ¦   ¦               ¦       DeudaController.java
+    ¦   ¦   ¦   ¦               ¦       PagoController.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---dto
+    ¦   ¦   ¦   ¦               ¦       CobroRequest.java
+    ¦   ¦   ¦   ¦               ¦       DeudaRequest.java
+    ¦   ¦   ¦   ¦               ¦       DeudaResponse.java
+    ¦   ¦   ¦   ¦               ¦       InvoiceDTO.java
+    ¦   ¦   ¦   ¦               ¦       PagoRequest.java
+    ¦   ¦   ¦   ¦               ¦       PagoResponse.java
+    ¦   ¦   ¦   ¦               ¦       SaldoResponse.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---entity
+    ¦   ¦   ¦   ¦               ¦       AsientoCabecera.java
+    ¦   ¦   ¦   ¦               ¦       AsientoDetalle.java
+    ¦   ¦   ¦   ¦               ¦       CuentaContable.java
+    ¦   ¦   ¦   ¦               ¦       Deuda.java
+    ¦   ¦   ¦   ¦               ¦       MovimientoContable.java
+    ¦   ¦   ¦   ¦               ¦       Pago.java
+    ¦   ¦   ¦   ¦               ¦       PagoDeuda.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---event
+    ¦   ¦   ¦   ¦               ¦       DebtCreatedEvent.java
+    ¦   ¦   ¦   ¦               ¦       InvoiceCreatedEvent.java
+    ¦   ¦   ¦   ¦               ¦       PaymentReceivedEvent.java
+    ¦   ¦   ¦   ¦               ¦       PaymentRegisteredEvent.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---listener
+    ¦   ¦   ¦   ¦               ¦       ContabilidadListener.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---repository
+    ¦   ¦   ¦   ¦               ¦       AsientoCabeceraRepository.java
+    ¦   ¦   ¦   ¦               ¦       AsientoDetalleRepository.java
+    ¦   ¦   ¦   ¦               ¦       CuentaContableRepository.java
+    ¦   ¦   ¦   ¦               ¦       DeudaRepository.java
+    ¦   ¦   ¦   ¦               ¦       MovimientoContableRepository.java
+    ¦   ¦   ¦   ¦               ¦       PagoDeudaRepository.java
+    ¦   ¦   ¦   ¦               ¦       PagoRepository.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---security
+    ¦   ¦   ¦   ¦               ¦       JwtAuthenticationFilter.java
+    ¦   ¦   ¦   ¦               ¦       JwtUtil.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---service
+    ¦   ¦   ¦   ¦                   ¦   CobroService.java
+    ¦   ¦   ¦   ¦                   ¦   DeudaService.java
+    ¦   ¦   ¦   ¦                   ¦   
+    ¦   ¦   ¦   ¦                   +---impl
+    ¦   ¦   ¦   ¦                           CobroServiceImpl.java
+    ¦   ¦   ¦   ¦                           DeudaServiceImpl.java
+    ¦   ¦   ¦   ¦                           
+    ¦   ¦   ¦   +---resources
+    ¦   ¦   ¦       ¦   application.yml
+    ¦   ¦   ¦       ¦   
+    ¦   ¦   ¦       +---db
+    ¦   ¦   ¦       ¦   ¦   aaaa
+    ¦   ¦   ¦       ¦   ¦   
+    ¦   ¦   ¦       ¦   +---migration
+    ¦   ¦   ¦       ¦           V1__init.sql
+    ¦   ¦   ¦       ¦           
+    ¦   ¦   ¦       +---static
+    ¦   ¦   ¦       +---templates
+    ¦   ¦   +---test
+    ¦   ¦       +---java
+    ¦   ¦           +---com
+    ¦   ¦               +---contabilidad
+    ¦   ¦                   +---accounting
+    ¦   ¦                           AccountingServiceApplicationTests.java
+    ¦   ¦                           
+    ¦   +---target
+    ¦       +---classes
+    ¦       ¦   ¦   application.yml
+    ¦       ¦   ¦   
+    ¦       ¦   +---com
+    ¦       ¦   ¦   +---contabilidad
+    ¦       ¦   ¦       +---accounting
+    ¦       ¦   ¦           ¦   AccountingServiceApplication.class
+    ¦       ¦   ¦           ¦   
+    ¦       ¦   ¦           +---client
+    ¦       ¦   ¦           ¦       BillingClient.class
+    ¦       ¦   ¦           ¦       CustomerClient.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---config
+    ¦       ¦   ¦           ¦       FeignConfig$1.class
+    ¦       ¦   ¦           ¦       FeignConfig.class
+    ¦       ¦   ¦           ¦       OpenApiConfig.class
+    ¦       ¦   ¦           ¦       RabbitMQConfig.class
+    ¦       ¦   ¦           ¦       SecurityConfig.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---controller
+    ¦       ¦   ¦           ¦       CobroController.class
+    ¦       ¦   ¦           ¦       DeudaController.class
+    ¦       ¦   ¦           ¦       PagoController.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---dto
+    ¦       ¦   ¦           ¦       CobroRequest.class
+    ¦       ¦   ¦           ¦       DeudaRequest.class
+    ¦       ¦   ¦           ¦       DeudaResponse.class
+    ¦       ¦   ¦           ¦       InvoiceDTO.class
+    ¦       ¦   ¦           ¦       PagoRequest.class
+    ¦       ¦   ¦           ¦       PagoResponse.class
+    ¦       ¦   ¦           ¦       SaldoResponse.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---entity
+    ¦       ¦   ¦           ¦       AsientoCabecera.class
+    ¦       ¦   ¦           ¦       AsientoDetalle.class
+    ¦       ¦   ¦           ¦       CuentaContable.class
+    ¦       ¦   ¦           ¦       Deuda.class
+    ¦       ¦   ¦           ¦       MovimientoContable.class
+    ¦       ¦   ¦           ¦       Pago.class
+    ¦       ¦   ¦           ¦       PagoDeuda.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---event
+    ¦       ¦   ¦           ¦       DebtCreatedEvent.class
+    ¦       ¦   ¦           ¦       InvoiceCreatedEvent.class
+    ¦       ¦   ¦           ¦       PaymentReceivedEvent.class
+    ¦       ¦   ¦           ¦       PaymentRegisteredEvent.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---listener
+    ¦       ¦   ¦           ¦       ContabilidadListener.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---repository
+    ¦       ¦   ¦           ¦       AsientoCabeceraRepository.class
+    ¦       ¦   ¦           ¦       AsientoDetalleRepository.class
+    ¦       ¦   ¦           ¦       CuentaContableRepository.class
+    ¦       ¦   ¦           ¦       DeudaRepository.class
+    ¦       ¦   ¦           ¦       MovimientoContableRepository.class
+    ¦       ¦   ¦           ¦       PagoDeudaRepository.class
+    ¦       ¦   ¦           ¦       PagoRepository.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---security
+    ¦       ¦   ¦           ¦       JwtAuthenticationFilter.class
+    ¦       ¦   ¦           ¦       JwtUtil.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---service
+    ¦       ¦   ¦               ¦   CobroService.class
+    ¦       ¦   ¦               ¦   DeudaService.class
+    ¦       ¦   ¦               ¦   
+    ¦       ¦   ¦               +---impl
+    ¦       ¦   ¦                       CobroServiceImpl.class
+    ¦       ¦   ¦                       DeudaServiceImpl.class
+    ¦       ¦   ¦                       
+    ¦       ¦   +---db
+    ¦       ¦       ¦   aaaa
+    ¦       ¦       ¦   
+    ¦       ¦       +---migration
+    ¦       ¦               V1__init.sql
+    ¦       ¦               
+    ¦       +---generated-sources
+    ¦       ¦   +---annotations
+    ¦       +---generated-test-sources
+    ¦       ¦   +---test-annotations
+    ¦       +---maven-status
+    ¦       ¦   +---maven-compiler-plugin
+    ¦       ¦       +---compile
+    ¦       ¦       ¦   +---default-compile
+    ¦       ¦       ¦           createdFiles.lst
+    ¦       ¦       ¦           inputFiles.lst
+    ¦       ¦       ¦           
+    ¦       ¦       +---testCompile
+    ¦       ¦           +---default-testCompile
+    ¦       ¦                   createdFiles.lst
+    ¦       ¦                   inputFiles.lst
+    ¦       ¦                   
+    ¦       +---test-classes
+    ¦           +---com
+    ¦               +---contabilidad
+    ¦                   +---accounting
+    ¦                           AccountingServiceApplicationTests.class
+    ¦                           
+    +---auth-service
+    ¦   ¦   .env
+    ¦   ¦   .gitattributes
+    ¦   ¦   .gitignore
+    ¦   ¦   docker-compose-dev.yml
+    ¦   ¦   docker-compose-prod.yml
+    ¦   ¦   Dockerfile
+    ¦   ¦   HELP.md
+    ¦   ¦   mvnw
+    ¦   ¦   mvnw.cmd
+    ¦   ¦   pom.xml
+    ¦   ¦   
+    ¦   +---.idea
+    ¦   ¦   ¦   .gitignore
+    ¦   ¦   ¦   compiler.xml
+    ¦   ¦   ¦   encodings.xml
+    ¦   ¦   ¦   jarRepositories.xml
+    ¦   ¦   ¦   misc.xml
+    ¦   ¦   ¦   vcs.xml
+    ¦   ¦   ¦   workspace.xml
+    ¦   ¦   ¦   
+    ¦   ¦   +---inspectionProfiles
+    ¦   ¦           Project_Default.xml
+    ¦   ¦           
+    ¦   +---.mvn
+    ¦   ¦   +---wrapper
+    ¦   ¦           maven-wrapper.properties
+    ¦   ¦           
+    ¦   +---.vscode
+    ¦   ¦       NEWLY_CREATED_BY_SPRING_INITIALIZR
+    ¦   ¦       
+    ¦   +---logs
+    ¦   ¦       spring.log
+    ¦   ¦       spring.log.2026-06-02.0.gz
+    ¦   ¦       
+    ¦   +---src
+    ¦   ¦   +---main
+    ¦   ¦   ¦   +---java
+    ¦   ¦   ¦   ¦   +---com
+    ¦   ¦   ¦   ¦   ¦   +---contabilidad
+    ¦   ¦   ¦   ¦   ¦       +---auth
+    ¦   ¦   ¦   ¦   ¦           ¦   AuthServiceApplication.java
+    ¦   ¦   ¦   ¦   ¦           ¦   EjemploHash.java
+    ¦   ¦   ¦   ¦   ¦           ¦   
+    ¦   ¦   ¦   ¦   ¦           +---config
+    ¦   ¦   ¦   ¦   ¦           ¦       DataLoader.java
+    ¦   ¦   ¦   ¦   ¦           ¦       OpenApiConfig.java
+    ¦   ¦   ¦   ¦   ¦           ¦       SecurityConfig.java
+    ¦   ¦   ¦   ¦   ¦           ¦       
+    ¦   ¦   ¦   ¦   ¦           +---controller
+    ¦   ¦   ¦   ¦   ¦           ¦       AuthController.java
+    ¦   ¦   ¦   ¦   ¦           ¦       
+    ¦   ¦   ¦   ¦   ¦           +---dto
+    ¦   ¦   ¦   ¦   ¦           ¦       LoginRequest.java
+    ¦   ¦   ¦   ¦   ¦           ¦       LoginResponse.java
+    ¦   ¦   ¦   ¦   ¦           ¦       RegisterRequest.java
+    ¦   ¦   ¦   ¦   ¦           ¦       
+    ¦   ¦   ¦   ¦   ¦           +---entity
+    ¦   ¦   ¦   ¦   ¦           ¦       User.java
+    ¦   ¦   ¦   ¦   ¦           ¦       Usuario.java
+    ¦   ¦   ¦   ¦   ¦           ¦       
+    ¦   ¦   ¦   ¦   ¦           +---repository
+    ¦   ¦   ¦   ¦   ¦           ¦       UserRepository.java
+    ¦   ¦   ¦   ¦   ¦           ¦       
+    ¦   ¦   ¦   ¦   ¦           +---security
+    ¦   ¦   ¦   ¦   ¦           ¦       JwtAuthenticationFilter.java
+    ¦   ¦   ¦   ¦   ¦           ¦       JwtUtil.java
+    ¦   ¦   ¦   ¦   ¦           ¦       
+    ¦   ¦   ¦   ¦   ¦           +---service
+    ¦   ¦   ¦   ¦   ¦               ¦   UserService.java
+    ¦   ¦   ¦   ¦   ¦               ¦   
+    ¦   ¦   ¦   ¦   ¦               +---impl
+    ¦   ¦   ¦   ¦   ¦                       UserServiceImpl.java
+    ¦   ¦   ¦   ¦   ¦                       
+    ¦   ¦   ¦   ¦   +---main
+    ¦   ¦   ¦   ¦       +---java
+    ¦   ¦   ¦   ¦           +---com
+    ¦   ¦   ¦   ¦               +---contabilidad
+    ¦   ¦   ¦   ¦                   +---auth
+    ¦   ¦   ¦   +---resources
+    ¦   ¦   ¦       ¦   application.yml
+    ¦   ¦   ¦       ¦   
+    ¦   ¦   ¦       +---db
+    ¦   ¦   ¦       ¦   ¦   h
+    ¦   ¦   ¦       ¦   ¦   
+    ¦   ¦   ¦       ¦   +---migration
+    ¦   ¦   ¦       ¦           V1__init.sql
+    ¦   ¦   ¦       ¦           V2__insert_default_users.sql
+    ¦   ¦   ¦       ¦           
+    ¦   ¦   ¦       +---static
+    ¦   ¦   ¦       +---templates
+    ¦   ¦   +---test
+    ¦   ¦       +---java
+    ¦   ¦           +---com
+    ¦   ¦               +---contabilidad
+    ¦   ¦                   +---auth
+    ¦   ¦                           AuthServiceApplicationTests.java
+    ¦   ¦                           
+    ¦   +---target
+    ¦       +---classes
+    ¦       ¦   ¦   application.yml
+    ¦       ¦   ¦   Usuario.class
+    ¦       ¦   ¦   
+    ¦       ¦   +---com
+    ¦       ¦   ¦   +---contabilidad
+    ¦       ¦   ¦       +---auth
+    ¦       ¦   ¦           ¦   AuthServiceApplication.class
+    ¦       ¦   ¦           ¦   EjemploHash.class
+    ¦       ¦   ¦           ¦   
+    ¦       ¦   ¦           +---config
+    ¦       ¦   ¦           ¦       DataLoader.class
+    ¦       ¦   ¦           ¦       OpenApiConfig.class
+    ¦       ¦   ¦           ¦       SecurityConfig.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---controller
+    ¦       ¦   ¦           ¦       AuthController$UserInfoResponse.class
+    ¦       ¦   ¦           ¦       AuthController.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---dto
+    ¦       ¦   ¦           ¦       LoginRequest.class
+    ¦       ¦   ¦           ¦       LoginResponse.class
+    ¦       ¦   ¦           ¦       RegisterRequest.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---entity
+    ¦       ¦   ¦           ¦       User$Rol.class
+    ¦       ¦   ¦           ¦       User.class
+    ¦       ¦   ¦           ¦       Usuario.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---repository
+    ¦       ¦   ¦           ¦       UserRepository.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---security
+    ¦       ¦   ¦           ¦       JwtAuthenticationFilter.class
+    ¦       ¦   ¦           ¦       JwtUtil.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---service
+    ¦       ¦   ¦               ¦   UserService.class
+    ¦       ¦   ¦               ¦   
+    ¦       ¦   ¦               +---impl
+    ¦       ¦   ¦                       UserServiceImpl.class
+    ¦       ¦   ¦                       
+    ¦       ¦   +---db
+    ¦       ¦   ¦   ¦   h
+    ¦       ¦   ¦   ¦   
+    ¦       ¦   ¦   +---migration
+    ¦       ¦   ¦           V1__init.sql
+    ¦       ¦   ¦           V2__insert_default_users.sql
+    ¦       ¦   ¦           
+    ¦       ¦   +---main
+    ¦       ¦       +---java
+    ¦       ¦           +---com
+    ¦       ¦               +---contabilidad
+    ¦       ¦                   +---auth
+    ¦       +---generated-sources
+    ¦       ¦   +---annotations
+    ¦       +---generated-test-sources
+    ¦       ¦   +---test-annotations
+    ¦       +---maven-status
+    ¦       ¦   +---maven-compiler-plugin
+    ¦       ¦       +---compile
+    ¦       ¦       ¦   +---default-compile
+    ¦       ¦       ¦           createdFiles.lst
+    ¦       ¦       ¦           inputFiles.lst
+    ¦       ¦       ¦           
+    ¦       ¦       +---testCompile
+    ¦       ¦           +---default-testCompile
+    ¦       ¦                   createdFiles.lst
+    ¦       ¦                   inputFiles.lst
+    ¦       ¦                   
+    ¦       +---test-classes
+    ¦           +---com
+    ¦               +---contabilidad
+    ¦                   +---auth
+    ¦                           AuthServiceApplicationTests.class
+    ¦                           
+    +---billing-document-service
+    ¦   ¦   .env
+    ¦   ¦   .gitattributes
+    ¦   ¦   .gitignore
+    ¦   ¦   docker-compose-dev.yml
+    ¦   ¦   docker-compose-prod.yml
+    ¦   ¦   Dockerfile
+    ¦   ¦   HELP.md
+    ¦   ¦   mvnw
+    ¦   ¦   mvnw.cmd
+    ¦   ¦   pom.xml
+    ¦   ¦   
+    ¦   +---.idea
+    ¦   ¦       .gitignore
+    ¦   ¦       compiler.xml
+    ¦   ¦       encodings.xml
+    ¦   ¦       jarRepositories.xml
+    ¦   ¦       misc.xml
+    ¦   ¦       vcs.xml
+    ¦   ¦       workspace.xml
+    ¦   ¦       
+    ¦   +---.mvn
+    ¦   ¦   +---wrapper
+    ¦   ¦           maven-wrapper.properties
+    ¦   ¦           
+    ¦   +---.vscode
+    ¦   ¦       NEWLY_CREATED_BY_SPRING_INITIALIZR
+    ¦   ¦       
+    ¦   +---logs
+    ¦   ¦       spring.log
+    ¦   ¦       spring.log.2026-06-02.0.gz
+    ¦   ¦       
+    ¦   +---src
+    ¦   ¦   +---main
+    ¦   ¦   ¦   +---java
+    ¦   ¦   ¦   ¦   +---com
+    ¦   ¦   ¦   ¦       +---contabilidad
+    ¦   ¦   ¦   ¦           +---billing
+    ¦   ¦   ¦   ¦               ¦   BillingDocumentServiceApplication.java
+    ¦   ¦   ¦   ¦               ¦   
+    ¦   ¦   ¦   ¦               +---client
+    ¦   ¦   ¦   ¦               ¦       CustomerClient.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---config
+    ¦   ¦   ¦   ¦               ¦       FeignConfig.java
+    ¦   ¦   ¦   ¦               ¦       MinioConfig.java
+    ¦   ¦   ¦   ¦               ¦       OpenApiConfig.java
+    ¦   ¦   ¦   ¦               ¦       RabbitMQConfig.java
+    ¦   ¦   ¦   ¦               ¦       SecurityConfig.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---controller
+    ¦   ¦   ¦   ¦               ¦       FacturaController.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---dto
+    ¦   ¦   ¦   ¦               ¦       CustomerResponse.java
+    ¦   ¦   ¦   ¦               ¦       FacturaRequest.java
+    ¦   ¦   ¦   ¦               ¦       FacturaResponse.java
+    ¦   ¦   ¦   ¦               ¦       GenerarFacturaRequest.java
+    ¦   ¦   ¦   ¦               ¦       ItemFacturaRequest.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---entity
+    ¦   ¦   ¦   ¦               ¦       Factura.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---event
+    ¦   ¦   ¦   ¦               ¦       InvoiceCreatedEvent.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---repository
+    ¦   ¦   ¦   ¦               ¦       FacturaRepository.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---security
+    ¦   ¦   ¦   ¦               ¦       JwtAuthenticationFilter.java
+    ¦   ¦   ¦   ¦               ¦       JwtUtil.java
+    ¦   ¦   ¦   ¦               ¦       ServiceTokenProvider.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---service
+    ¦   ¦   ¦   ¦                   ¦   FacturaService.java
+    ¦   ¦   ¦   ¦                   ¦   MinioService.java
+    ¦   ¦   ¦   ¦                   ¦   PdfGeneratorService.java
+    ¦   ¦   ¦   ¦                   ¦   
+    ¦   ¦   ¦   ¦                   +---impl
+    ¦   ¦   ¦   ¦                           FacturaServiceImpl.java
+    ¦   ¦   ¦   ¦                           
+    ¦   ¦   ¦   +---resources
+    ¦   ¦   ¦       ¦   application.yml
+    ¦   ¦   ¦       ¦   
+    ¦   ¦   ¦       +---db
+    ¦   ¦   ¦       ¦   ¦   aaaa
+    ¦   ¦   ¦       ¦   ¦   
+    ¦   ¦   ¦       ¦   +---migration
+    ¦   ¦   ¦       ¦           V1__init.sql
+    ¦   ¦   ¦       ¦           
+    ¦   ¦   ¦       +---static
+    ¦   ¦   ¦       +---templates
+    ¦   ¦   +---test
+    ¦   ¦       +---java
+    ¦   ¦           +---com
+    ¦   ¦               +---contabilidad
+    ¦   ¦                   +---billing
+    ¦   ¦                           BillingDocumentServiceApplicationTests.java
+    ¦   ¦                           
+    ¦   +---target
+    ¦       +---classes
+    ¦       ¦   ¦   application.yml
+    ¦       ¦   ¦   
+    ¦       ¦   +---com
+    ¦       ¦   ¦   +---contabilidad
+    ¦       ¦   ¦       +---billing
+    ¦       ¦   ¦           ¦   BillingDocumentServiceApplication.class
+    ¦       ¦   ¦           ¦   
+    ¦       ¦   ¦           +---client
+    ¦       ¦   ¦           ¦       CustomerClient.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---config
+    ¦       ¦   ¦           ¦       FeignConfig.class
+    ¦       ¦   ¦           ¦       MinioConfig.class
+    ¦       ¦   ¦           ¦       OpenApiConfig.class
+    ¦       ¦   ¦           ¦       RabbitMQConfig.class
+    ¦       ¦   ¦           ¦       SecurityConfig.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---controller
+    ¦       ¦   ¦           ¦       FacturaController.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---dto
+    ¦       ¦   ¦           ¦       CustomerResponse.class
+    ¦       ¦   ¦           ¦       FacturaRequest.class
+    ¦       ¦   ¦           ¦       FacturaResponse.class
+    ¦       ¦   ¦           ¦       GenerarFacturaRequest.class
+    ¦       ¦   ¦           ¦       ItemFacturaRequest.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---entity
+    ¦       ¦   ¦           ¦       Factura.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---event
+    ¦       ¦   ¦           ¦       InvoiceCreatedEvent.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---repository
+    ¦       ¦   ¦           ¦       FacturaRepository.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---security
+    ¦       ¦   ¦           ¦       JwtAuthenticationFilter.class
+    ¦       ¦   ¦           ¦       JwtUtil.class
+    ¦       ¦   ¦           ¦       ServiceTokenProvider.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---service
+    ¦       ¦   ¦               ¦   FacturaService.class
+    ¦       ¦   ¦               ¦   MinioService.class
+    ¦       ¦   ¦               ¦   PdfGeneratorService.class
+    ¦       ¦   ¦               ¦   
+    ¦       ¦   ¦               +---impl
+    ¦       ¦   ¦                       FacturaServiceImpl.class
+    ¦       ¦   ¦                       
+    ¦       ¦   +---db
+    ¦       ¦       ¦   aaaa
+    ¦       ¦       ¦   
+    ¦       ¦       +---migration
+    ¦       ¦               V1__init.sql
+    ¦       ¦               
+    ¦       +---generated-sources
+    ¦       ¦   +---annotations
+    ¦       +---generated-test-sources
+    ¦       ¦   +---test-annotations
+    ¦       +---maven-status
+    ¦       ¦   +---maven-compiler-plugin
+    ¦       ¦       +---compile
+    ¦       ¦       ¦   +---default-compile
+    ¦       ¦       ¦           createdFiles.lst
+    ¦       ¦       ¦           inputFiles.lst
+    ¦       ¦       ¦           
+    ¦       ¦       +---testCompile
+    ¦       ¦           +---default-testCompile
+    ¦       ¦                   createdFiles.lst
+    ¦       ¦                   inputFiles.lst
+    ¦       ¦                   
+    ¦       +---test-classes
+    ¦           +---com
+    ¦               +---contabilidad
+    ¦                   +---billing
+    ¦                           BillingDocumentServiceApplicationTests.class
+    ¦                           
+    +---client-portal-service
+    ¦   ¦   docker-compose-dev.yml
+    ¦   ¦   Dockerfile
+    ¦   ¦   pom.xml
+    ¦   ¦   
+    ¦   +---.idea
+    ¦   ¦       .gitignore
+    ¦   ¦       compiler.xml
+    ¦   ¦       encodings.xml
+    ¦   ¦       jarRepositories.xml
+    ¦   ¦       misc.xml
+    ¦   ¦       vcs.xml
+    ¦   ¦       workspace.xml
+    ¦   ¦       
+    ¦   +---src
+    ¦   ¦   +---main
+    ¦   ¦   ¦   +---java
+    ¦   ¦   ¦   ¦   +---com
+    ¦   ¦   ¦   ¦       +---contabilidad
+    ¦   ¦   ¦   ¦           +---clientportal
+    ¦   ¦   ¦   ¦               ¦   ClientPortalServiceApplication.java
+    ¦   ¦   ¦   ¦               ¦   
+    ¦   ¦   ¦   ¦               +---client
+    ¦   ¦   ¦   ¦               ¦       BillingClient.java
+    ¦   ¦   ¦   ¦               ¦       CustomerClient.java
+    ¦   ¦   ¦   ¦               ¦       PaymentProofClient.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---config
+    ¦   ¦   ¦   ¦               ¦       FeignConfig.java
+    ¦   ¦   ¦   ¦               ¦       SecurityConfig.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---controller
+    ¦   ¦   ¦   ¦               ¦       PortalController.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---dto
+    ¦   ¦   ¦   ¦               ¦       CustomerResponse.java
+    ¦   ¦   ¦   ¦               ¦       FacturaResponse.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---security
+    ¦   ¦   ¦   ¦                       JwtAuthenticationFilter.java
+    ¦   ¦   ¦   ¦                       JwtUtil.java
+    ¦   ¦   ¦   ¦                       ServiceTokenProvider.java
+    ¦   ¦   ¦   ¦                       
+    ¦   ¦   ¦   +---resources
+    ¦   ¦   ¦           application.yml
+    ¦   ¦   ¦           
+    ¦   ¦   +---test
+    ¦   ¦       +---java
+    ¦   +---target
+    ¦       +---classes
+    ¦       ¦   ¦   application.yml
+    ¦       ¦   ¦   
+    ¦       ¦   +---com
+    ¦       ¦       +---contabilidad
+    ¦       ¦           +---clientportal
+    ¦       ¦               ¦   ClientPortalServiceApplication.class
+    ¦       ¦               ¦   
+    ¦       ¦               +---client
+    ¦       ¦               ¦       BillingClient.class
+    ¦       ¦               ¦       CustomerClient.class
+    ¦       ¦               ¦       PaymentProofClient.class
+    ¦       ¦               ¦       
+    ¦       ¦               +---config
+    ¦       ¦               ¦       FeignConfig.class
+    ¦       ¦               ¦       SecurityConfig.class
+    ¦       ¦               ¦       
+    ¦       ¦               +---controller
+    ¦       ¦               ¦       PortalController.class
+    ¦       ¦               ¦       
+    ¦       ¦               +---dto
+    ¦       ¦               ¦       CustomerResponse.class
+    ¦       ¦               ¦       FacturaResponse.class
+    ¦       ¦               ¦       
+    ¦       ¦               +---security
+    ¦       ¦                       JwtAuthenticationFilter.class
+    ¦       ¦                       JwtUtil.class
+    ¦       ¦                       ServiceTokenProvider.class
+    ¦       ¦                       
+    ¦       +---generated-sources
+    ¦       ¦   +---annotations
+    ¦       +---generated-test-sources
+    ¦       ¦   +---test-annotations
+    ¦       +---maven-status
+    ¦           +---maven-compiler-plugin
+    ¦               +---compile
+    ¦               ¦   +---default-compile
+    ¦               ¦           createdFiles.lst
+    ¦               ¦           inputFiles.lst
+    ¦               ¦           
+    ¦               +---testCompile
+    ¦                   +---default-testCompile
+    ¦                           inputFiles.lst
+    ¦                           
+    +---customer-service
+    ¦   ¦   .env
+    ¦   ¦   .gitattributes
+    ¦   ¦   .gitignore
+    ¦   ¦   docker-compose-dev.yml
+    ¦   ¦   docker-compose-prod.yml
+    ¦   ¦   Dockerfile
+    ¦   ¦   HELP.md
+    ¦   ¦   mvnw
+    ¦   ¦   mvnw.cmd
+    ¦   ¦   pom.xml
+    ¦   ¦   
+    ¦   +---.idea
+    ¦   ¦       .gitignore
+    ¦   ¦       compiler.xml
+    ¦   ¦       encodings.xml
+    ¦   ¦       jarRepositories.xml
+    ¦   ¦       misc.xml
+    ¦   ¦       vcs.xml
+    ¦   ¦       workspace.xml
+    ¦   ¦       
+    ¦   +---.mvn
+    ¦   ¦   +---wrapper
+    ¦   ¦           maven-wrapper.properties
+    ¦   ¦           
+    ¦   +---.vscode
+    ¦   ¦       NEWLY_CREATED_BY_SPRING_INITIALIZR
+    ¦   ¦       
+    ¦   +---logs
+    ¦   ¦       spring.log
+    ¦   ¦       spring.log.2026-06-02.0.gz
+    ¦   ¦       
+    ¦   +---src
+    ¦   ¦   +---main
+    ¦   ¦   ¦   +---java
+    ¦   ¦   ¦   ¦   +---com
+    ¦   ¦   ¦   ¦       +---contabilidad
+    ¦   ¦   ¦   ¦           +---customer
+    ¦   ¦   ¦   ¦               ¦   CustomerServiceApplication.java
+    ¦   ¦   ¦   ¦               ¦   
+    ¦   ¦   ¦   ¦               +---client
+    ¦   ¦   ¦   ¦               ¦       AuthClient.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---config
+    ¦   ¦   ¦   ¦               ¦       OpenApiConfig.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---controller
+    ¦   ¦   ¦   ¦               ¦       ClienteController.java
+    ¦   ¦   ¦   ¦               ¦       ContadorController.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---dto
+    ¦   ¦   ¦   ¦               +---entity
+    ¦   ¦   ¦   ¦               ¦       Cliente.java
+    ¦   ¦   ¦   ¦               ¦       Contador.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---repository
+    ¦   ¦   ¦   ¦               ¦       ClienteRepository.java
+    ¦   ¦   ¦   ¦               ¦       ContadorRepository.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---security
+    ¦   ¦   ¦   ¦               ¦       JwtAuthenticationFilter.java
+    ¦   ¦   ¦   ¦               ¦       JwtUtil.java
+    ¦   ¦   ¦   ¦               ¦       SecurityConfig.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---service
+    ¦   ¦   ¦   ¦                   ¦   ClienteService.java
+    ¦   ¦   ¦   ¦                   ¦   ContadorService.java
+    ¦   ¦   ¦   ¦                   ¦   
+    ¦   ¦   ¦   ¦                   +---impl
+    ¦   ¦   ¦   ¦                           ClienteServiceImpl.java
+    ¦   ¦   ¦   ¦                           ContadorServiceImpl.java
+    ¦   ¦   ¦   ¦                           
+    ¦   ¦   ¦   +---resources
+    ¦   ¦   ¦       ¦   application.yml
+    ¦   ¦   ¦       ¦   
+    ¦   ¦   ¦       +---db
+    ¦   ¦   ¦       ¦   ¦   sssss
+    ¦   ¦   ¦       ¦   ¦   
+    ¦   ¦   ¦       ¦   +---migration
+    ¦   ¦   ¦       ¦           V1__init.sql
+    ¦   ¦   ¦       ¦           
+    ¦   ¦   ¦       +---static
+    ¦   ¦   ¦       +---templates
+    ¦   ¦   +---test
+    ¦   ¦       +---java
+    ¦   ¦           +---com
+    ¦   ¦               +---contabilidad
+    ¦   ¦                   +---customer
+    ¦   ¦                           CustomerServiceApplicationTests.java
+    ¦   ¦                           
+    ¦   +---target
+    ¦       +---classes
+    ¦       ¦   ¦   application.yml
+    ¦       ¦   ¦   
+    ¦       ¦   +---com
+    ¦       ¦   ¦   +---contabilidad
+    ¦       ¦   ¦       +---customer
+    ¦       ¦   ¦           ¦   CustomerServiceApplication.class
+    ¦       ¦   ¦           ¦   
+    ¦       ¦   ¦           +---client
+    ¦       ¦   ¦           ¦       AuthClient.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---config
+    ¦       ¦   ¦           ¦       OpenApiConfig.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---controller
+    ¦       ¦   ¦           ¦       ClienteController.class
+    ¦       ¦   ¦           ¦       ContadorController.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---entity
+    ¦       ¦   ¦           ¦       Cliente.class
+    ¦       ¦   ¦           ¦       Contador.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---repository
+    ¦       ¦   ¦           ¦       ClienteRepository.class
+    ¦       ¦   ¦           ¦       ContadorRepository.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---security
+    ¦       ¦   ¦           ¦       JwtAuthenticationFilter.class
+    ¦       ¦   ¦           ¦       JwtUtil.class
+    ¦       ¦   ¦           ¦       SecurityConfig.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---service
+    ¦       ¦   ¦               ¦   ClienteService.class
+    ¦       ¦   ¦               ¦   ContadorService.class
+    ¦       ¦   ¦               ¦   
+    ¦       ¦   ¦               +---impl
+    ¦       ¦   ¦                       ClienteServiceImpl.class
+    ¦       ¦   ¦                       ContadorServiceImpl.class
+    ¦       ¦   ¦                       
+    ¦       ¦   +---db
+    ¦       ¦       ¦   sssss
+    ¦       ¦       ¦   
+    ¦       ¦       +---migration
+    ¦       ¦               V1__init.sql
+    ¦       ¦               
+    ¦       +---generated-sources
+    ¦       ¦   +---annotations
+    ¦       +---generated-test-sources
+    ¦       ¦   +---test-annotations
+    ¦       +---maven-status
+    ¦       ¦   +---maven-compiler-plugin
+    ¦       ¦       +---compile
+    ¦       ¦       ¦   +---default-compile
+    ¦       ¦       ¦           createdFiles.lst
+    ¦       ¦       ¦           inputFiles.lst
+    ¦       ¦       ¦           
+    ¦       ¦       +---testCompile
+    ¦       ¦           +---default-testCompile
+    ¦       ¦                   createdFiles.lst
+    ¦       ¦                   inputFiles.lst
+    ¦       ¦                   
+    ¦       +---test-classes
+    ¦           +---com
+    ¦               +---contabilidad
+    ¦                   +---customer
+    ¦                           CustomerServiceApplicationTests.class
+    ¦                           
+    +---notification-audit-service
+    ¦   ¦   $null
+    ¦   ¦   .env
+    ¦   ¦   .gitattributes
+    ¦   ¦   .gitignore
+    ¦   ¦   docker-compose-dev.yml
+    ¦   ¦   docker-compose-prod.yml
+    ¦   ¦   Dockerfile
+    ¦   ¦   HELP.md
+    ¦   ¦   mvnw
+    ¦   ¦   mvnw.cmd
+    ¦   ¦   pom.xml
+    ¦   ¦   
+    ¦   +---.idea
+    ¦   ¦       .gitignore
+    ¦   ¦       compiler.xml
+    ¦   ¦       encodings.xml
+    ¦   ¦       jarRepositories.xml
+    ¦   ¦       misc.xml
+    ¦   ¦       vcs.xml
+    ¦   ¦       workspace.xml
+    ¦   ¦       
+    ¦   +---.mvn
+    ¦   ¦   +---wrapper
+    ¦   ¦           maven-wrapper.properties
+    ¦   ¦           
+    ¦   +---.vscode
+    ¦   ¦       NEWLY_CREATED_BY_SPRING_INITIALIZR
+    ¦   ¦       
+    ¦   +---logs
+    ¦   ¦       spring.log
+    ¦   ¦       spring.log.2026-06-02.0.gz
+    ¦   ¦       
+    ¦   +---src
+    ¦   ¦   +---main
+    ¦   ¦   ¦   +---java
+    ¦   ¦   ¦   ¦   +---com
+    ¦   ¦   ¦   ¦       +---contabilidad
+    ¦   ¦   ¦   ¦           +---accounting
+    ¦   ¦   ¦   ¦           ¦   +---event
+    ¦   ¦   ¦   ¦           ¦           DebtCreatedEvent.java
+    ¦   ¦   ¦   ¦           ¦           PaymentRegisteredEvent.java
+    ¦   ¦   ¦   ¦           ¦           
+    ¦   ¦   ¦   ¦           +---notification
+    ¦   ¦   ¦   ¦               ¦   NotificationAuditServiceApplication.java
+    ¦   ¦   ¦   ¦               ¦   
+    ¦   ¦   ¦   ¦               +---client
+    ¦   ¦   ¦   ¦               ¦       BillingClient.java
+    ¦   ¦   ¦   ¦               ¦       CustomerClient.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---config
+    ¦   ¦   ¦   ¦               ¦       FeignConfig.java
+    ¦   ¦   ¦   ¦               ¦       OpenApiConfig.java
+    ¦   ¦   ¦   ¦               ¦       RabbitMQConfig.java
+    ¦   ¦   ¦   ¦               ¦       SecurityConfig.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---controller
+    ¦   ¦   ¦   ¦               ¦       TestController.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---dto
+    ¦   ¦   ¦   ¦               ¦       CustomerResponse.java
+    ¦   ¦   ¦   ¦               ¦       DebtCreatedEventDTO.java
+    ¦   ¦   ¦   ¦               ¦       FacturaResponse.java
+    ¦   ¦   ¦   ¦               ¦       PaymentProofApprovedEvent.java
+    ¦   ¦   ¦   ¦               ¦       PaymentProofRejectedEvent.java
+    ¦   ¦   ¦   ¦               ¦       PaymentProofUploadedEvent.java
+    ¦   ¦   ¦   ¦               ¦       PaymentReceivedEventDTO.java
+    ¦   ¦   ¦   ¦               ¦       PaymentRegisteredEventDTO.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---entity
+    ¦   ¦   ¦   ¦               ¦       Auditoria.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---listener
+    ¦   ¦   ¦   ¦               ¦       PaymentProofListener.java
+    ¦   ¦   ¦   ¦               ¦       PaymentReceivedListener.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---repository
+    ¦   ¦   ¦   ¦               ¦       AuditoriaRepository.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---security
+    ¦   ¦   ¦   ¦               ¦       JwtAuthenticationFilter.java
+    ¦   ¦   ¦   ¦               ¦       JwtUtil.java
+    ¦   ¦   ¦   ¦               ¦       ServiceTokenProvider.java
+    ¦   ¦   ¦   ¦               ¦       
+    ¦   ¦   ¦   ¦               +---service
+    ¦   ¦   ¦   ¦                   ¦   NotificationAuditService.java
+    ¦   ¦   ¦   ¦                   ¦   
+    ¦   ¦   ¦   ¦                   +---impl
+    ¦   ¦   ¦   ¦                           NotificationAuditServiceImpl.java
+    ¦   ¦   ¦   ¦                           
+    ¦   ¦   ¦   +---resources
+    ¦   ¦   ¦       ¦   application.yml
+    ¦   ¦   ¦       ¦   
+    ¦   ¦   ¦       +---db
+    ¦   ¦   ¦       ¦   ¦   aaa
+    ¦   ¦   ¦       ¦   ¦   
+    ¦   ¦   ¦       ¦   +---migration
+    ¦   ¦   ¦       ¦           V1__init.sql
+    ¦   ¦   ¦       ¦           
+    ¦   ¦   ¦       +---static
+    ¦   ¦   ¦       +---templates
+    ¦   ¦   +---test
+    ¦   ¦       +---java
+    ¦   ¦           +---com
+    ¦   ¦               +---contabilidad
+    ¦   ¦                   +---notification
+    ¦   ¦                           NotificationAuditServiceApplicationTests.java
+    ¦   ¦                           
+    ¦   +---target
+    ¦       +---classes
+    ¦       ¦   ¦   application.yml
+    ¦       ¦   ¦   
+    ¦       ¦   +---com
+    ¦       ¦   ¦   +---contabilidad
+    ¦       ¦   ¦       +---accounting
+    ¦       ¦   ¦       ¦   +---event
+    ¦       ¦   ¦       ¦           DebtCreatedEvent.class
+    ¦       ¦   ¦       ¦           PaymentRegisteredEvent.class
+    ¦       ¦   ¦       ¦           
+    ¦       ¦   ¦       +---notification
+    ¦       ¦   ¦           ¦   NotificationAuditServiceApplication.class
+    ¦       ¦   ¦           ¦   
+    ¦       ¦   ¦           +---client
+    ¦       ¦   ¦           ¦       BillingClient.class
+    ¦       ¦   ¦           ¦       CustomerClient.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---config
+    ¦       ¦   ¦           ¦       FeignConfig.class
+    ¦       ¦   ¦           ¦       OpenApiConfig.class
+    ¦       ¦   ¦           ¦       RabbitMQConfig.class
+    ¦       ¦   ¦           ¦       SecurityConfig.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---controller
+    ¦       ¦   ¦           ¦       TestController.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---dto
+    ¦       ¦   ¦           ¦       CustomerResponse.class
+    ¦       ¦   ¦           ¦       DebtCreatedEventDTO.class
+    ¦       ¦   ¦           ¦       FacturaResponse.class
+    ¦       ¦   ¦           ¦       PaymentProofApprovedEvent.class
+    ¦       ¦   ¦           ¦       PaymentProofRejectedEvent.class
+    ¦       ¦   ¦           ¦       PaymentProofUploadedEvent.class
+    ¦       ¦   ¦           ¦       PaymentReceivedEventDTO.class
+    ¦       ¦   ¦           ¦       PaymentRegisteredEventDTO.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---entity
+    ¦       ¦   ¦           ¦       Auditoria.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---listener
+    ¦       ¦   ¦           ¦       PaymentProofListener.class
+    ¦       ¦   ¦           ¦       PaymentReceivedListener.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---repository
+    ¦       ¦   ¦           ¦       AuditoriaRepository.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---security
+    ¦       ¦   ¦           ¦       JwtAuthenticationFilter.class
+    ¦       ¦   ¦           ¦       JwtUtil.class
+    ¦       ¦   ¦           ¦       ServiceTokenProvider.class
+    ¦       ¦   ¦           ¦       
+    ¦       ¦   ¦           +---service
+    ¦       ¦   ¦               ¦   NotificationAuditService.class
+    ¦       ¦   ¦               ¦   
+    ¦       ¦   ¦               +---impl
+    ¦       ¦   ¦                       NotificationAuditServiceImpl.class
+    ¦       ¦   ¦                       
+    ¦       ¦   +---db
+    ¦       ¦       ¦   aaa
+    ¦       ¦       ¦   
+    ¦       ¦       +---migration
+    ¦       ¦               V1__init.sql
+    ¦       ¦               
+    ¦       +---generated-sources
+    ¦       ¦   +---annotations
+    ¦       +---generated-test-sources
+    ¦       ¦   +---test-annotations
+    ¦       +---maven-status
+    ¦       ¦   +---maven-compiler-plugin
+    ¦       ¦       +---compile
+    ¦       ¦       ¦   +---default-compile
+    ¦       ¦       ¦           createdFiles.lst
+    ¦       ¦       ¦           inputFiles.lst
+    ¦       ¦       ¦           
+    ¦       ¦       +---testCompile
+    ¦       ¦           +---default-testCompile
+    ¦       ¦                   createdFiles.lst
+    ¦       ¦                   inputFiles.lst
+    ¦       ¦                   
+    ¦       +---test-classes
+    ¦           +---com
+    ¦               +---contabilidad
+    ¦                   +---notification
+    ¦                           NotificationAuditServiceApplicationTests.class
+    ¦                           
+    +---payment-proof-service
+        ¦   docker-compose-dev.yml
+        ¦   Dockerfile
+        ¦   pom.xml
+        ¦   
+        +---.idea
+        ¦       .gitignore
+        ¦       compiler.xml
+        ¦       encodings.xml
+        ¦       jarRepositories.xml
+        ¦       misc.xml
+        ¦       vcs.xml
+        ¦       workspace.xml
+        ¦       
+        +---src
+        ¦   +---main
+        ¦       +---java
+        ¦       ¦   +---com
+        ¦       ¦       +---contabilidad
+        ¦       ¦           +---paymentproof
+        ¦       ¦               ¦   PaymentProofServiceApplication.java
+        ¦       ¦               ¦   
+        ¦       ¦               +---client
+        ¦       ¦               ¦       AccountingClient.java
+        ¦       ¦               ¦       
+        ¦       ¦               +---config
+        ¦       ¦               ¦       FeignConfig.java
+        ¦       ¦               ¦       MinioConfig.java
+        ¦       ¦               ¦       RabbitMQConfig.java
+        ¦       ¦               ¦       SecurityConfig.java
+        ¦       ¦               ¦       
+        ¦       ¦               +---controller
+        ¦       ¦               ¦       PaymentProofController.java
+        ¦       ¦               ¦       
+        ¦       ¦               +---dto
+        ¦       ¦               ¦       CobroRequest.java
+        ¦       ¦               ¦       PaymentProofRequest.java
+        ¦       ¦               ¦       PaymentProofResponse.java
+        ¦       ¦               ¦       
+        ¦       ¦               +---entity
+        ¦       ¦               ¦       PaymentProof.java
+        ¦       ¦               ¦       
+        ¦       ¦               +---event
+        ¦       ¦               ¦       PaymentProofApprovedEvent.java
+        ¦       ¦               ¦       PaymentProofRejectedEvent.java
+        ¦       ¦               ¦       PaymentProofUploadedEvent.java
+        ¦       ¦               ¦       
+        ¦       ¦               +---repository
+        ¦       ¦               ¦       PaymentProofRepository.java
+        ¦       ¦               ¦       
+        ¦       ¦               +---security
+        ¦       ¦               ¦       JwtAuthenticationFilter.java
+        ¦       ¦               ¦       JwtUtil.java
+        ¦       ¦               ¦       ServiceTokenProvider.java
+        ¦       ¦               ¦       
+        ¦       ¦               +---service
+        ¦       ¦                   ¦   PaymentProofService.java
+        ¦       ¦                   ¦   
+        ¦       ¦                   +---impl
+        ¦       ¦                           PaymentProofServiceImpl.java
+        ¦       ¦                           
+        ¦       +---resources
+        ¦           ¦   aa
+        ¦           ¦   application.yml
+        ¦           ¦   
+        ¦           +---db
+        ¦               +---migration
+        ¦                       V1__init.sql
+        ¦                       
+        +---target
+            +---classes
+            ¦   ¦   aa
+            ¦   ¦   application.yml
+            ¦   ¦   
+            ¦   +---com
+            ¦   ¦   +---contabilidad
+            ¦   ¦       +---paymentproof
+            ¦   ¦           ¦   PaymentProofServiceApplication.class
+            ¦   ¦           ¦   
+            ¦   ¦           +---client
+            ¦   ¦           ¦       AccountingClient.class
+            ¦   ¦           ¦       
+            ¦   ¦           +---config
+            ¦   ¦           ¦       FeignConfig.class
+            ¦   ¦           ¦       MinioConfig.class
+            ¦   ¦           ¦       RabbitMQConfig.class
+            ¦   ¦           ¦       SecurityConfig.class
+            ¦   ¦           ¦       
+            ¦   ¦           +---controller
+            ¦   ¦           ¦       PaymentProofController.class
+            ¦   ¦           ¦       
+            ¦   ¦           +---dto
+            ¦   ¦           ¦       CobroRequest.class
+            ¦   ¦           ¦       PaymentProofRequest.class
+            ¦   ¦           ¦       PaymentProofResponse.class
+            ¦   ¦           ¦       
+            ¦   ¦           +---entity
+            ¦   ¦           ¦       PaymentProof$Estado.class
+            ¦   ¦           ¦       PaymentProof.class
+            ¦   ¦           ¦       
+            ¦   ¦           +---event
+            ¦   ¦           ¦       PaymentProofApprovedEvent.class
+            ¦   ¦           ¦       PaymentProofRejectedEvent.class
+            ¦   ¦           ¦       PaymentProofUploadedEvent.class
+            ¦   ¦           ¦       
+            ¦   ¦           +---repository
+            ¦   ¦           ¦       PaymentProofRepository.class
+            ¦   ¦           ¦       
+            ¦   ¦           +---security
+            ¦   ¦           ¦       JwtAuthenticationFilter.class
+            ¦   ¦           ¦       JwtUtil.class
+            ¦   ¦           ¦       ServiceTokenProvider.class
+            ¦   ¦           ¦       
+            ¦   ¦           +---service
+            ¦   ¦               ¦   PaymentProofService.class
+            ¦   ¦               ¦   
+            ¦   ¦               +---impl
+            ¦   ¦                       PaymentProofServiceImpl.class
+            ¦   ¦                       
+            ¦   +---db
+            ¦       +---migration
+            ¦               V1__init.sql
+            ¦               
+            +---generated-sources
+            ¦   +---annotations
+            +---maven-status
+                +---maven-compiler-plugin
+                    +---compile
+                        +---default-compile
+                                createdFiles.lst
+                                inputFiles.lst
+                                

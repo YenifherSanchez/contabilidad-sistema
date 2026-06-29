@@ -1,0 +1,81 @@
+networks:
+  contabilidad-net:
+    external: true
+
+volumes:
+  minio-data:
+
+services:
+  config-server-prod:   # nombre del contenedor cambiado
+    build: ./config-server
+    container_name: config-server-prod
+    restart: unless-stopped
+    ports:
+      - "7072:7071"      # puerto host cambiado (antes 7071)
+    volumes:
+      - ./config-repo:/config-repo
+    environment:
+      SPRING_PROFILES_ACTIVE: native
+      CONFIG_REPO_LOCATION: file:/config-repo
+      command: java -jar app.jar --spring.profiles.active=native   # ← línea clave
+
+    networks:
+      - contabilidad-net
+
+  registry-server-prod:
+    build: ./registry-server
+    container_name: registry-server-prod
+    restart: unless-stopped
+    ports:
+      - "7082:7081"      # antes 7081
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONFIG_SERVER_URL: http://config-server-prod:7071   # nota: usa el nombre nuevo y el puerto interno sigue siendo 7071
+    depends_on:
+      - config-server-prod
+    networks:
+      - contabilidad-net
+
+  gateway-prod:
+    build: ./gateway
+    container_name: gateway-prod
+    restart: unless-stopped
+    ports:
+      - "7092:7091"      # antes 7091
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONFIG_SERVER_URL: http://config-server-prod:7071
+    depends_on:
+      - config-server-prod
+      - registry-server-prod
+    networks:
+      - contabilidad-net
+
+  rabbitmq-prod:
+    image: rabbitmq:3-management
+    container_name: rabbitmq-prod
+    restart: unless-stopped
+    ports:
+      - "5673:5672"      # antes 5672
+      - "15673:15672"    # antes 15672
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
+    networks:
+      - contabilidad-net
+
+  minio-prod:
+    image: minio/minio
+    container_name: minio-prod
+    restart: unless-stopped
+    ports:
+      - "9002:9000"      # antes 9000
+      - "9003:9001"      # antes 9001
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASS}
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      - contabilidad-net

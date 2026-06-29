@@ -1,0 +1,14 @@
+name: accounting-dev
+services:
+  mysql-accounting-dev:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: accounting_db
+    ports:
+      - "3309:3306"
+    volumes:
+      - mysql_accounting_dev_data:/var/lib/mysql
+volumes:
+  mysql_accounting_dev_data:

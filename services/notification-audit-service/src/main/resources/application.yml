@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: notification-audit-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:7071}
+  profiles:
+    active: dev
+resilience4j:
+  circuitbreaker:
+    instances:
+      customerService:
+        slidingWindowSize: 3
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 2
+        registerHealthIndicator: true
+logging:
+  file:
+    path: ./logs

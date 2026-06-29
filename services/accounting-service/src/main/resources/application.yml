@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: accounting-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:7071}
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://localhost:3309/accounting_db?useSSL=false&serverTimezone=America/Lima&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  rabbitmq:           # ← AGREGADO
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+server:
+  port: 8083
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:7081/eureka
+
+rabbitmq:
+  exchange:
+    accounting: accounting.exchange
+resilience4j:
+  circuitbreaker:
+    instances:
+      customerService:
+        sliding-window-size: 3          # Solo 3 llamadas para calcular tasa
+        failure-rate-threshold: 50      # Abre con 50% de fallos (2 de 3)
+        wait-duration-in-open-state: 10s # Espera 10s antes de pasar a semi-abierto
+        permitted-number-of-calls-in-half-open-state: 2
+        register-health-indicator: true
+feign:
+  client:
+    config:
+      default:
+        loggerLevel: FULL
+
+logging:
+  file:
+    path: ./logs
+  level:
+    com.contabilidad.accounting.client: DEBUG
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,circuitbreakers,circuitbreakerevents
+  endpoint:
+    health:
+      show-details: always

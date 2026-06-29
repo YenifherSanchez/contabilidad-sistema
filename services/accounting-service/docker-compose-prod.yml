@@ -1,0 +1,46 @@
+networks:
+  contabilidad-net:
+    external: true
+
+volumes:
+  mysql-accounting-data:
+
+services:
+  mysql-accounting-prod:
+    image: mysql:8.4
+    container_name: mysql-accounting-prod
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ACCOUNTING_DB_PASSWORD}
+      MYSQL_DATABASE: accounting_db
+    volumes:
+      - mysql-accounting-data:/var/lib/mysql
+    networks:
+      - contabilidad-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${ACCOUNTING_DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  accounting-service-prod:
+    image: accounting-service:prod
+    container_name: accounting-service-prod
+    restart: unless-stopped
+    depends_on:
+      mysql-accounting-prod:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONFIG_SERVER_URL: http://config-server-prod:7071
+      ACCOUNTING_DB_HOST: mysql-accounting-prod
+      ACCOUNTING_DB_USER: root
+      ACCOUNTING_DB_PASSWORD: ${ACCOUNTING_DB_PASSWORD}
+      REGISTRY_HOST: registry-server-prod
+      RABBITMQ_HOST: rabbitmq-prod
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    ports:
+      - "8088:8083"
+    networks:
+      - contabilidad-net

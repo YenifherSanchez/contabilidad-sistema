@@ -1,0 +1,59 @@
+server:
+  port: 7091
+
+spring:
+  application:
+    name: gateway
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:7071}"
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret: ${JWT_SECRET}
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: auth-service
+            uri: http://localhost:8081
+            predicates:
+              - Path=/auth/**
+          - id: customer-service
+            uri: http://localhost:8082
+            predicates:
+              - Path=/api/clientes/**, /api/contadores/**
+          - id: accounting-service
+            uri: http://localhost:8083
+            predicates:
+              - Path=/api/cobros/**, /api/deudas/**, /api/pagos/**
+          - id: billing-document-service
+            uri: http://localhost:8084
+            predicates:
+              - Path=/api/facturas/**
+          - id: notification-audit-service
+            uri: http://localhost:8085
+            predicates:
+              - Path=/api/notificaciones/**, /api/auditoria/**
+          - id: client-portal-service
+            uri: http://localhost:8086
+            predicates:
+              - Path=/api/portal/**
+          - id: payment-proof-service
+            uri: http://localhost:8087
+            predicates:
+              - Path=/api/proofs/**
+
+jwt:
+  secret: ${JWT_SECRET}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:7081/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway,prometheus

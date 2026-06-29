@@ -1,0 +1,86 @@
+2026-06-29T08:50:57.589-05:00  INFO 4960 --- [customer-service] [restartedMain] c.c.customer.CustomerServiceApplication  : Starting CustomerServiceApplication using Java 17.0.16 with PID 4960 (C:\Users\Jhosue\Desktop\contabilidad-sistema-main\contabilidad-sistema-main\services\customer-service\target\classes started by Jhosue in C:\Users\Jhosue\Desktop\contabilidad-sistema-main\contabilidad-sistema-main\services\customer-service)
+2026-06-29T08:50:57.596-05:00  INFO 4960 --- [customer-service] [restartedMain] c.c.customer.CustomerServiceApplication  : The following 1 profile is active: "dev"
+2026-06-29T08:50:57.634-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:7071
+2026-06-29T08:50:57.635-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=customer-service, profiles=[default], label=null, version=null, state=null
+2026-06-29T08:50:57.635-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:7071
+2026-06-29T08:50:57.635-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=customer-service, profiles=[dev], label=null, version=null, state=null
+2026-06-29T08:50:57.637-05:00  INFO 4960 --- [customer-service] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-06-29T08:50:57.637-05:00  INFO 4960 --- [customer-service] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-06-29T08:50:58.700-05:00  INFO 4960 --- [customer-service] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-29T08:50:58.829-05:00  INFO 4960 --- [customer-service] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 120 ms. Found 2 JPA repository interfaces.
+2026-06-29T08:50:59.094-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.cloud.context.scope.GenericScope     : BeanFactory id=7b60f805-d4ee-3744-b276-5422bfc507c3
+2026-06-29T08:50:59.649-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+2026-06-29T08:50:59.661-05:00  INFO 4960 --- [customer-service] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-29T08:50:59.661-05:00  INFO 4960 --- [customer-service] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.53]
+2026-06-29T08:50:59.715-05:00  INFO 4960 --- [customer-service] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-29T08:50:59.715-05:00  INFO 4960 --- [customer-service] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2077 ms
+2026-06-29T08:51:00.006-05:00  INFO 4960 --- [customer-service] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-29T08:51:00.154-05:00  INFO 4960 --- [customer-service] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@b84e561
+2026-06-29T08:51:00.155-05:00  INFO 4960 --- [customer-service] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-29T08:51:00.200-05:00  INFO 4960 --- [customer-service] [restartedMain] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:3308/customer_db?useSSL=false&serverTimezone=America/Lima&allowPublicKeyRetrieval=true (MySQL 8.4)
+2026-06-29T08:51:00.217-05:00  WARN 4960 --- [customer-service] [restartedMain] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-06-29T08:51:00.267-05:00  INFO 4960 --- [customer-service] [restartedMain] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.040s)
+2026-06-29T08:51:00.286-05:00  INFO 4960 --- [customer-service] [restartedMain] o.f.core.internal.command.DbMigrate      : Current version of schema `customer_db`: 3
+2026-06-29T08:51:00.290-05:00  INFO 4960 --- [customer-service] [restartedMain] o.f.core.internal.command.DbMigrate      : Schema `customer_db` is up to date. No migration necessary.
+2026-06-29T08:51:00.364-05:00  INFO 4960 --- [customer-service] [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-29T08:51:00.415-05:00  INFO 4960 --- [customer-service] [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.45.Final
+2026-06-29T08:51:00.451-05:00  INFO 4960 --- [customer-service] [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-29T08:51:00.682-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-29T08:51:00.775-05:00  INFO 4960 --- [customer-service] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.4.10
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-29T08:51:01.566-05:00  INFO 4960 --- [customer-service] [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-29T08:51:01.637-05:00  INFO 4960 --- [customer-service] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-29T08:51:01.854-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-29T08:51:02.554-05:00  WARN 4960 --- [customer-service] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-29T08:51:02.589-05:00  WARN 4960 --- [customer-service] [restartedMain] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: e944b5f5-4068-42b1-8145-045710463c6e
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-06-29T08:51:02.595-05:00  INFO 4960 --- [customer-service] [restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-06-29T08:51:03.017-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-06-29T08:51:03.409-05:00  WARN 4960 --- [customer-service] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : Unable to start LiveReload server
+2026-06-29T08:51:03.516-05:00  INFO 4960 --- [customer-service] [restartedMain] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-06-29T08:51:03.556-05:00  WARN 4960 --- [customer-service] [restartedMain] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-06-29T08:51:03.627-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-06-29T08:51:03.649-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-06-29T08:51:03.652-05:00  INFO 4960 --- [customer-service] [restartedMain] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-06-29T08:51:03.660-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-06-29T08:51:03.661-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-06-29T08:51:03.661-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-06-29T08:51:03.661-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-06-29T08:51:03.661-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-06-29T08:51:03.661-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-06-29T08:51:03.661-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-06-29T08:51:03.894-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-06-29T08:51:03.896-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-06-29T08:51:03.898-05:00  INFO 4960 --- [customer-service] [restartedMain] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-06-29T08:51:03.899-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1782741063899 with initial instances count: 3
+2026-06-29T08:51:03.904-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application CUSTOMER-SERVICE with eureka with status UP
+2026-06-29T08:51:03.904-05:00  INFO 4960 --- [customer-service] [restartedMain] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1782741063904, current=UP, previous=STARTING]
+2026-06-29T08:51:03.906-05:00  INFO 4960 --- [customer-service] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CUSTOMER-SERVICE/DESKTOP-O6QFM08:customer-service:8082: registering service...
+2026-06-29T08:51:03.923-05:00  INFO 4960 --- [customer-service] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path '/'
+2026-06-29T08:51:03.924-05:00  INFO 4960 --- [customer-service] [restartedMain] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8082
+2026-06-29T08:51:03.932-05:00  INFO 4960 --- [customer-service] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CUSTOMER-SERVICE/DESKTOP-O6QFM08:customer-service:8082 - registration status: 204
+2026-06-29T08:51:04.024-05:00  INFO 4960 --- [customer-service] [restartedMain] c.c.customer.CustomerServiceApplication  : Started CustomerServiceApplication in 7.272 seconds (process running for 7.798)
+2026-06-29T08:51:29.269-05:00  INFO 4960 --- [customer-service] [http-nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-29T08:51:29.269-05:00  INFO 4960 --- [customer-service] [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-29T08:51:29.271-05:00  INFO 4960 --- [customer-service] [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-06-29T08:51:29.524-05:00  WARN 4960 --- [customer-service] [http-nio-8082-exec-1] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+2026-06-29T08:56:03.663-05:00  INFO 4960 --- [customer-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-06-29T09:01:03.669-05:00  INFO 4960 --- [customer-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-06-29T09:06:03.671-05:00  INFO 4960 --- [customer-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-06-29T09:11:03.676-05:00  INFO 4960 --- [customer-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-06-29T09:16:03.679-05:00  INFO 4960 --- [customer-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-06-29T09:21:03.688-05:00  INFO 4960 --- [customer-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-06-29T09:26:03.695-05:00  INFO 4960 --- [customer-service] [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration

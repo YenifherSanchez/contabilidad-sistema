@@ -1,0 +1,44 @@
+networks:
+  contabilidad-net:
+    external: true
+
+volumes:
+  mysql-auth-data:
+
+services:
+  mysql-auth-prod:
+    image: mysql:8.4
+    container_name: mysql-auth-prod
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${AUTH_DB_PASSWORD}
+      MYSQL_DATABASE: auth_db
+    volumes:
+      - mysql-auth-data:/var/lib/mysql
+    networks:
+      - contabilidad-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${AUTH_DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-service-prod:
+    image: auth-service:prod
+    container_name: auth-service-prod
+    restart: unless-stopped
+    depends_on:
+      mysql-auth-prod:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONFIG_SERVER_URL: http://config-server-prod:7071   # nuevo nombre
+      AUTH_DB_HOST: mysql-auth-prod
+      AUTH_DB_USER: root
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD}
+      REGISTRY_HOST: registry-server-prod                # nuevo nombre
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "8086:8081"      # puerto host diferente (ej. 8086) para evitar conflicto con dev (8081)
+    networks:
+      - contabilidad-net

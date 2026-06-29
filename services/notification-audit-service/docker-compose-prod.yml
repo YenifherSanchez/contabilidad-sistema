@@ -1,0 +1,49 @@
+networks:
+  contabilidad-net:
+    external: true
+
+volumes:
+  mysql-notification-data:
+
+services:
+  mysql-notification-prod:
+    image: mysql:8.4
+    container_name: mysql-notification-prod
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
+      MYSQL_DATABASE: notification_audit_db
+    volumes:
+      - mysql-notification-data:/var/lib/mysql
+    networks:
+      - contabilidad-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${NOTIFICATION_DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  notification-audit-service-prod:
+    image: notification-audit-service:prod
+    container_name: notification-audit-service-prod
+    restart: unless-stopped
+    depends_on:
+      mysql-notification-prod:
+        condition: service_healthy
+    # Eliminada la dependencia directa a rabbitmq-prod (se levanta antes en infra)
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONFIG_SERVER_URL: http://config-server-prod:7071
+      NOTIFICATION_DB_HOST: mysql-notification-prod
+      NOTIFICATION_DB_USER: root
+      NOTIFICATION_DB_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
+      REGISTRY_HOST: registry-server-prod
+      RABBITMQ_HOST: rabbitmq-prod
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+      MAIL_HOST: mailhog
+      MAIL_PORT: 1025
+    ports:
+      - "8090:8085"
+    networks:
+      - contabilidad-net

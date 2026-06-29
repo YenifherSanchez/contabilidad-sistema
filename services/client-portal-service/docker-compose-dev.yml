@@ -1,0 +1,17 @@
+services:
+  client-portal-service:
+    build: .
+    container_name: client-portal-service-dev
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    environment:
+      JWT_SECRET: miClaveSecretaSuperSegura1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ
+      SPRING_PROFILES_ACTIVE: dev
+      CONFIG_SERVER_URL: http://host.docker.internal:7071
+    networks:
+      - client-portal-net
+
+networks:
+  client-portal-net:
+    driver: bridge

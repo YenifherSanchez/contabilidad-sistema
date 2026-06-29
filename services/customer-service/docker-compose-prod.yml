@@ -1,0 +1,43 @@
+networks:
+  contabilidad-net:
+    external: true
+
+volumes:
+  mysql-customer-data:
+
+services:
+  mysql-customer-prod:
+    image: mysql:8.4
+    container_name: mysql-customer-prod
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${CUSTOMER_DB_PASSWORD}
+      MYSQL_DATABASE: customer_db
+    volumes:
+      - mysql-customer-data:/var/lib/mysql
+    networks:
+      - contabilidad-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${CUSTOMER_DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  customer-service-prod:
+    image: customer-service:prod
+    container_name: customer-service-prod
+    restart: unless-stopped
+    depends_on:
+      mysql-customer-prod:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONFIG_SERVER_URL: http://config-server-prod:7071
+      CUSTOMER_DB_HOST: mysql-customer-prod
+      CUSTOMER_DB_USER: root
+      CUSTOMER_DB_PASSWORD: ${CUSTOMER_DB_PASSWORD}
+      REGISTRY_HOST: registry-server-prod
+    ports:
+      - "8087:8082"       # Puerto host diferente (ej. 8087) para evitar conflicto con dev
+    networks:
+      - contabilidad-net

@@ -1,0 +1,47 @@
+networks:
+  contabilidad-net:
+    external: true
+
+volumes:
+  mysql-billing-data:
+
+services:
+  mysql-billing-prod:
+    image: mysql:8.4
+    container_name: mysql-billing-prod
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${BILLING_DB_PASSWORD}
+      MYSQL_DATABASE: billing_db
+    volumes:
+      - mysql-billing-data:/var/lib/mysql
+    networks:
+      - contabilidad-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${BILLING_DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  billing-document-service-prod:
+    image: billing-document-service:prod
+    container_name: billing-document-service-prod
+    restart: unless-stopped
+    depends_on:
+      mysql-billing-prod:
+        condition: service_healthy
+    # Eliminada la dependencia directa a minio-prod (se levanta antes en infra)
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONFIG_SERVER_URL: http://config-server-prod:7071
+      BILLING_DB_HOST: mysql-billing-prod
+      BILLING_DB_USER: root
+      BILLING_DB_PASSWORD: ${BILLING_DB_PASSWORD}
+      REGISTRY_HOST: registry-server-prod
+      MINIO_HOST: minio-prod
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "8089:8084"
+    networks:
+      - contabilidad-net

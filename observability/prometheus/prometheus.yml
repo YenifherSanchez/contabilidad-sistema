@@ -1,0 +1,34 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'auth-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['auth-service-prod:8081']
+
+  - job_name: 'customer-service'
+    metrics_path: '/actuator/prometheus'   # ← añadido
+    static_configs:
+      - targets: ['customer-service-prod:8082']
+
+  - job_name: 'accounting-service'
+    metrics_path: '/actuator/prometheus'   # ← añadido
+    static_configs:
+      - targets: ['accounting-service-prod:8083']
+
+  - job_name: 'billing-document-service'
+    metrics_path: '/actuator/prometheus'   # ← añadido
+    static_configs:
+      - targets: ['billing-document-service-prod:8084']
+
+  - job_name: 'notification-audit-service'
+    metrics_path: '/actuator/prometheus'   # ← añadido
+    static_configs:
+      - targets: ['notification-audit-service-prod:8085']
+
+  - job_name: 'gateway'
+    metrics_path: '/actuator/prometheus'   # ← añadido
+    static_configs:
+      - targets: ['gateway-prod:7091']
