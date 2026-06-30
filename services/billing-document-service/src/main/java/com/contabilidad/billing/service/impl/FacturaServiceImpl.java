@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
@@ -40,7 +41,12 @@ public class FacturaServiceImpl implements FacturaService {
     private final MinioService minioService;
     private final CustomerClient customerClient;
     private final PdfGeneratorService pdfGeneratorService;
-    private final RabbitTemplate rabbitTemplate;
+
+    @Autowired(required = false)
+    private RabbitTemplate rabbitTemplate;
+
+    @Value("${rabbitmq.enabled:false}")
+    private boolean rabbitmqEnabled;
 
     @Value("${minio.bucket}")
     private String bucket;
@@ -141,11 +147,17 @@ public class FacturaServiceImpl implements FacturaService {
         factura.setEstado("PENDIENTE");
         factura = facturaRepository.save(factura);
 
-        // 7. Publicar evento
-        InvoiceCreatedEvent event = new InvoiceCreatedEvent(
-                factura.getId(), factura.getClienteId(), subtotal, igv, total,
-                factura.getFechaEmision(), numeroFactura);
-        rabbitTemplate.convertAndSend("accounting.exchange", "invoice.created", event);
+        // 7. Publicar evento (opcional si RabbitMQ está disponible)
+        if (rabbitmqEnabled && rabbitTemplate != null) {
+            try {
+                InvoiceCreatedEvent event = new InvoiceCreatedEvent(
+                        factura.getId(), factura.getClienteId(), subtotal, igv, total,
+                        factura.getFechaEmision(), numeroFactura);
+                rabbitTemplate.convertAndSend("accounting.exchange", "invoice.created", event);
+            } catch (Exception e) {
+                log.warn("No se pudo publicar evento de factura creada: {}", e.getMessage());
+            }
+        }
 
         return mapToResponse(factura);
     }

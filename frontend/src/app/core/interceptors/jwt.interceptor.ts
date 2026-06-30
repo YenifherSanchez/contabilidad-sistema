@@ -7,9 +7,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
 
   console.log('🔍 Interceptor ejecutado para:', req.url);
 
-  // ✅ NO agregar token a la petición de login
-  if (req.url.includes('/auth/login')) {
-    console.log('📤 Login - Sin token');
+  if (req.url.includes('/auth/login') || req.url.includes('/auth/signup')) {
     return next(req);
   }
 

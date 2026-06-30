@@ -47,10 +47,13 @@ export class LoginComponent {
       return;
     }
 
-    console.log('📤 Enviando credenciales:', this.loginForm.value);
-
     this.loading = true;
-    this.authService.login(this.loginForm.value).subscribe({
+    const credentials = {
+      email: (this.loginForm.value.email as string).trim(),
+      password: (this.loginForm.value.password as string).trim(),
+    };
+
+    this.authService.login(credentials).subscribe({
       next: (response) => {
         console.log('📥 Respuesta del login:', response);
         this.loading = false;
@@ -78,18 +81,16 @@ export class LoginComponent {
         const role = user?.rol;
         console.log('🎯 Rol del usuario:', role);
 
-        if (role === 'ADMIN') {
-          console.log('👉 Redirigiendo a /admin/clientes');
-          window.location.href = '/admin/clientes';
-        } else if (role === 'CONTADOR') {
-          console.log('👉 Redirigiendo a /contador/revision');
-          window.location.href = '/contador/revision';
-        } else if (role === 'USUARIO') {
-          console.log('👉 Redirigiendo a /portal/perfil');
-          window.location.href = '/portal/perfil';
+        const routes: Record<string, string[]> = {
+          ADMIN: ['/admin', 'dashboard'],
+          CONTADOR: ['/contador', 'revision'],
+          USUARIO: ['/portal', 'mis-facturas'],
+        };
+        const target = routes[role ?? ''];
+        if (target) {
+          this.router.navigate(target);
         } else {
-          console.log('⚠️ Rol no reconocido:', role);
-          window.location.href = '/login';
+          this.snackBar.open('❌ Rol no reconocido', 'Cerrar', { duration: 3000 });
         }
       },
       error: (err) => {
@@ -97,16 +98,21 @@ export class LoginComponent {
         this.loading = false;
         this.cdr.detectChanges();
 
-        let msg = 'Credenciales incorrectas';
-        if (err.error?.message) {
-          msg = err.error.message;
+        let msg = 'No se pudo iniciar sesión';
+        if (err.status === 0) {
+          msg = 'No hay conexión con el servidor. Verifica que auth-service esté corriendo en el puerto 8081.';
         } else if (err.status === 401) {
-          msg = 'Usuario o contraseña incorrectos';
-        } else if (err.status === 0) {
-          msg = 'Error de conexión con el servidor';
+          msg = err.error?.message || 'Usuario o contraseña incorrectos';
+        } else if (err.status === 500 || err.status === 502 || err.status === 503) {
+          msg =
+            'El servicio de autenticación no responde. Inicia auth-service (puerto 8081) y reinicia el frontend (npm start).';
+        } else if (err.error?.message) {
+          msg = err.error.message;
+        } else if (typeof err.error === 'string') {
+          msg = err.error;
         }
 
-        this.snackBar.open('❌ ' + msg, 'Cerrar', { duration: 3000 });
+        this.snackBar.open('❌ ' + msg, 'Cerrar', { duration: 5000 });
       },
     });
   }

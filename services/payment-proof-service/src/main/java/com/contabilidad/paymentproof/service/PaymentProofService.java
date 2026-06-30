@@ -10,4 +10,5 @@ public interface PaymentProofService {
     PaymentProofResponse aprobarComprobante(Long id);
     PaymentProofResponse rechazarComprobante(Long id, String comentario);
     List<PaymentProofResponse> listarPorCliente(Long clienteId);
+    byte[] descargarComprobante(Long id) throws Exception;
 }

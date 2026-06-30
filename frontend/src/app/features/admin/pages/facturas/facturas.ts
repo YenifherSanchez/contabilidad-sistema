@@ -5,12 +5,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
 import { NavbarComponent } from '../../../../shared/components/navbar/navbar';
 import { FacturaService } from '../../../../core/services/factura.service';
 import { Factura } from '../../../../core/models/factura.interface';
 import { GenerarFacturaDialogComponent } from './generar-factura-dialog/generar-factura-dialog';
+import { apiErrorMessage } from '../../../../core/utils/http.util';
 
 
 @Component({
@@ -23,6 +25,7 @@ import { GenerarFacturaDialogComponent } from './generar-factura-dialog/generar-
     MatIconModule,
     MatCardModule,
     MatProgressSpinnerModule,
+    MatDialogModule,
     NavbarComponent,
   ],
   template: `
@@ -168,13 +171,7 @@ export class FacturasComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error al cargar facturas:', error);
-        if (error.status === 403) {
-          this.snackBar.open('❌ No tienes permisos para ver facturas.', 'Cerrar', {
-            duration: 5000,
-          });
-        } else {
-          this.snackBar.open('❌ Error al cargar facturas', 'Cerrar', { duration: 3000 });
-        }
+        this.snackBar.open('❌ ' + apiErrorMessage(error, 'Error al cargar facturas'), 'Cerrar', { duration: 5000 });
         this.loading = false;
         this.cdr.detectChanges();
       },

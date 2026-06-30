@@ -6,12 +6,15 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatDialog } from '@angular/material/dialog';
 import { NavbarComponent } from '../../../../shared/components/navbar/navbar';
 import { ClienteService } from '../../../../core/services/cliente.service';
 import { Cliente } from '../../../../core/models/cliente.interface';
 import { ClienteFormDialogComponent } from './cliente-form-dialog/cliente-form-dialog.component';
+import { ConfirmDialogComponent } from '../../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { apiErrorMessage } from '../../../../core/utils/http.util';
+import { NotifyService } from '../../../../shared/services/notify.service';
 
 @Component({
   selector: 'app-clientes',
@@ -24,6 +27,7 @@ import { ClienteFormDialogComponent } from './cliente-form-dialog/cliente-form-d
     MatIconModule,
     MatCardModule,
     MatProgressSpinnerModule,
+    MatDialogModule,
     NavbarComponent,
   ],
   template: `
@@ -145,7 +149,7 @@ import { ClienteFormDialogComponent } from './cliente-form-dialog/cliente-form-d
 })
 export class ClientesComponent implements OnInit {
   private clienteService = inject(ClienteService);
-  private snackBar = inject(MatSnackBar);
+  private notify = inject(NotifyService);
   private dialog = inject(MatDialog);
 
   clientes: Cliente[] = [];
@@ -165,7 +169,7 @@ export class ClientesComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error al cargar clientes:', error);
-        this.snackBar.open('❌ Error al cargar clientes', 'Cerrar', { duration: 3000 });
+        this.notify.error(apiErrorMessage(error, 'Error al cargar clientes'));
         this.loading = false;
       },
     });
@@ -198,17 +202,29 @@ export class ClientesComponent implements OnInit {
   }
 
   eliminarCliente(id: number): void {
-    if (confirm(`¿Estás seguro de eliminar este cliente?`)) {
-      this.clienteService.deleteCliente(id).subscribe({
-        next: () => {
-          this.snackBar.open('✅ Cliente eliminado', 'Cerrar', { duration: 3000 });
-          this.cargarClientes();
+    this.dialog
+      .open(ConfirmDialogComponent, {
+        width: '420px',
+        data: {
+          title: 'Eliminar cliente',
+          message: '¿Estás seguro de eliminar este cliente? Esta acción no se puede deshacer.',
+          confirmText: 'Eliminar',
+          confirmColor: 'warn',
         },
-        error: (error) => {
-          console.error('Error al eliminar cliente:', error);
-          this.snackBar.open('❌ Error al eliminar cliente', 'Cerrar', { duration: 3000 });
-        },
+      })
+      .afterClosed()
+      .subscribe((ok) => {
+        if (!ok) return;
+        this.clienteService.deleteCliente(id).subscribe({
+          next: () => {
+            this.notify.success('Cliente eliminado');
+            this.cargarClientes();
+          },
+          error: (error) => {
+            console.error('Error al eliminar cliente:', error);
+            this.notify.error(apiErrorMessage(error, 'Error al eliminar cliente'));
+          },
+        });
       });
-    }
   }
 }

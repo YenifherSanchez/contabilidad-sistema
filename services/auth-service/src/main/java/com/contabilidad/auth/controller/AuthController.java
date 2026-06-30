@@ -16,6 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
@@ -34,8 +35,13 @@ public class AuthController {
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         Usuario user = userService.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+        if (Boolean.FALSE.equals(user.getEnabled())) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Cuenta deshabilitada"));
+        }
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Credenciales inválidas");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Usuario o contraseña incorrectos"));
         }
         String token = jwtUtil.generateToken(user.getId(), user.getEmail(), user.getRol().name());
         return ResponseEntity.ok(new LoginResponse(token));
@@ -79,8 +85,8 @@ public class AuthController {
         if (userService.existsByEmail(request.getEmail())) {
             return ResponseEntity.badRequest().body("El email ya existe");
         }
-        userService.registerUser(request.getEmail(), request.getPassword(), nuevoRol);
-        return ResponseEntity.ok("Usuario registrado con éxito");
+        Usuario created = userService.registerUser(request.getEmail(), request.getPassword(), nuevoRol);
+        return ResponseEntity.ok(new UserInfoResponse(created.getId(), created.getEmail(), created.getRol().name()));
     }
 
     @PostMapping("/signup")
@@ -91,8 +97,15 @@ public class AuthController {
         if (userService.existsByEmail(request.getEmail())) {
             return ResponseEntity.badRequest().body("El email ya existe");
         }
-        userService.registerUser(request.getEmail(), request.getPassword(), Usuario.Rol.USUARIO);
-        return ResponseEntity.ok("Cliente registrado con éxito");
+        Usuario created = userService.registerUser(request.getEmail(), request.getPassword(), Usuario.Rol.USUARIO);
+        return ResponseEntity.ok(new UserInfoResponse(created.getId(), created.getEmail(), created.getRol().name()));
+    }
+
+    @GetMapping("/users/lookup")
+    public ResponseEntity<?> lookupByEmail(@RequestParam String email) {
+        return userService.findByEmail(email)
+                .map(u -> ResponseEntity.ok(new UserInfoResponse(u.getId(), u.getEmail(), u.getRol().name())))
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/me")

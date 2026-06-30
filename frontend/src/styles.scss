@@ -16,11 +16,33 @@ html {
 
 body {
   color-scheme: light;
-  background-color: #f0f2f5;
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
+  background: linear-gradient(180deg, #eef1f6 0%, #e8ebe3 100%);
+  background-attachment: fixed;
+  color: #334155;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   margin: 0;
-  height: 100%;
+  min-height: 100%;
+}
+
+h1, h2, h3 {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  color: #1e293b;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 1.35rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+h3 {
+  font-size: 1rem;
 }
 
 /* ── CORRECCIÓN: Hacer visible el perfil/usuario en el header ── */
@@ -66,17 +88,81 @@ body {
   margin-right: 8px;
 }
 
-/* Resto de estilos... */
-h1, h2, h3 {
-  font-family: 'Roboto', sans-serif;
-  font-weight: 600;
-  color: #1a1a2e;
-}
 
 mat-card {
-  border-radius: 12px !important;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.08) !important;
-  border: 1px solid #e8eaf0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 12px rgba(26, 31, 46, 0.06) !important;
+  border: 1px solid rgba(90, 118, 148, 0.12) !important;
+  background: #fff !important;
+}
+
+.page {
+  padding: 20px 24px 32px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 18px;
+}
+
+.page-header h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: #0f172a;
+}
+
+.page-header p,
+.page-header .subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.container {
+  padding: 20px 24px 32px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.container mat-card-title h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: #0f172a;
+}
+
+.container mat-card-title p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.loading,
+.loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+.search-field {
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 12px;
 }
 
 .mat-mdc-header-row {
@@ -107,3 +193,21 @@ mat-card {
 ::-webkit-scrollbar-track { background: #f0f2f5; }
 ::-webkit-scrollbar-thumb { background: #c5cae9; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #9fa8da; }
+
+.cdk-overlay-container {
+  z-index: 1100 !important;
+}
+
+.mat-mdc-select-panel {
+  z-index: 1101 !important;
+}
+
+.snack-success .mdc-snackbar__surface {
+  background: #166534 !important;
+  color: #fff !important;
+}
+
+.snack-error .mdc-snackbar__surface {
+  background: #991b1b !important;
+  color: #fff !important;
+}

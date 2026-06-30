@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -123,6 +124,19 @@ public class PaymentProofServiceImpl implements PaymentProofService {
     public List<PaymentProofResponse> listarPorCliente(Long clienteId) {
         return repository.findByClienteId(clienteId)
                 .stream().map(this::mapToResponse).collect(Collectors.toList());
+    }
+
+    @Override
+    public byte[] descargarComprobante(Long id) throws Exception {
+        PaymentProof proof = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Comprobante no encontrado"));
+        if (proof.getRutaArchivo() == null || proof.getRutaArchivo().isBlank()) {
+            throw new RuntimeException("Archivo no disponible");
+        }
+        try (InputStream stream = minioClient.getObject(
+                GetObjectArgs.builder().bucket(bucket).object(proof.getRutaArchivo()).build())) {
+            return stream.readAllBytes();
+        }
     }
 
     private PaymentProofResponse mapToResponse(PaymentProof p) {

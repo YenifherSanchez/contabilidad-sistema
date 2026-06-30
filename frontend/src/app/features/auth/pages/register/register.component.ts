@@ -26,16 +26,21 @@ import { RegisterRequest } from '../../../../core/models/user.interface';
     MatIconModule,
   ],
   template: `
-    <div class="register-container">
+    <div class="register-shell">
+      <div class="register-bg" aria-hidden="true"></div>
+
       <mat-card class="register-card">
-        <mat-card-header>
-          <mat-card-title>📝 Crear Cuenta</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
+        <div class="register-card-header">
+          <img src="/logo-contaquipu.png" alt="ContaQuipu" class="header-logo" />
+        </div>
+
+        <div class="register-card-body">
+          <h2>Crear cuenta</h2>
+
           <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-            <!-- Email -->
-            <mat-form-field appearance="fill" class="full-width">
+            <mat-form-field appearance="outline" class="full-width pill-field">
               <mat-label>Email</mat-label>
+              <mat-icon matPrefix>mail_outline</mat-icon>
               <input matInput type="email" formControlName="email" placeholder="ejemplo@correo.com">
               <mat-error *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
                 <span *ngIf="registerForm.get('email')?.errors?.['required']">El email es obligatorio</span>
@@ -43,9 +48,9 @@ import { RegisterRequest } from '../../../../core/models/user.interface';
               </mat-error>
             </mat-form-field>
 
-            <!-- Password -->
-            <mat-form-field appearance="fill" class="full-width">
+            <mat-form-field appearance="outline" class="full-width pill-field">
               <mat-label>Contraseña</mat-label>
+              <mat-icon matPrefix>lock_outline</mat-icon>
               <input matInput type="password" formControlName="password" placeholder="Mínimo 6 caracteres">
               <mat-error *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
                 <span *ngIf="registerForm.get('password')?.errors?.['required']">La contraseña es obligatoria</span>
@@ -53,53 +58,108 @@ import { RegisterRequest } from '../../../../core/models/user.interface';
               </mat-error>
             </mat-form-field>
 
-            <!-- Nombre -->
-            <mat-form-field appearance="fill" class="full-width">
+            <mat-form-field appearance="outline" class="full-width pill-field">
               <mat-label>Nombre completo</mat-label>
+              <mat-icon matPrefix>badge_outline</mat-icon>
               <input matInput formControlName="nombre" placeholder="Tu nombre">
               <mat-error *ngIf="registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched">
                 El nombre es obligatorio
               </mat-error>
             </mat-form-field>
 
-            <button mat-raised-button color="primary" type="submit" [disabled]="loading" class="full-width">
-              {{ loading ? 'Registrando...' : 'Registrarse' }}
+            <button mat-raised-button type="submit" [disabled]="loading" class="full-width main-action">
+              {{ loading ? 'Registrando...' : 'Crear cuenta' }}
             </button>
           </form>
-        </mat-card-content>
-        <mat-card-actions>
-          <a routerLink="/login">¿Ya tienes cuenta? Inicia sesión</a>
-        </mat-card-actions>
+
+          <button mat-button routerLink="/login" class="login-link">Ya tengo cuenta</button>
+        </div>
       </mat-card>
     </div>
   `,
   styles: [`
-    .register-container {
+    .register-shell {
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
-      background: #f5f5f5;
+      min-height: 100vh;
+      padding: 24px;
+      overflow: hidden;
+    }
+    .register-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url('/logo-contaquipu.png') center center / cover no-repeat;
+    }
+    .register-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 20, 24, 0.55);
     }
     .register-card {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 450px;
-      padding: 20px;
+      max-width: 380px;
+      padding: 0 !important;
+      overflow: hidden;
+      border-radius: 24px !important;
+      border: none !important;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35) !important;
+      background: transparent !important;
     }
-    .full-width {
+    .register-card-header {
+      padding: 0;
+      height: 210px;
+      overflow: hidden;
+      background: url('/logo-contaquipu.png') center center / cover no-repeat;
+    }
+    .header-logo {
       width: 100%;
-      margin-bottom: 16px;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
     }
-    mat-card-actions {
-      text-align: center;
-      margin-top: 10px;
+    .register-card-body {
+      padding: 28px 32px 24px;
+      background: rgba(235, 238, 242, 0.94);
+      backdrop-filter: blur(12px);
     }
-    mat-card-actions a {
-      color: #3f51b5;
-      text-decoration: none;
+    .register-card-body h2 {
+      margin: 0 0 22px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a1f2e;
     }
-    mat-card-actions a:hover {
-      text-decoration: underline;
+    .full-width { width: 100%; margin-bottom: 14px; }
+    :host ::ng-deep .pill-field .mat-mdc-text-field-wrapper {
+      border-radius: 999px !important;
+      background: rgba(90, 118, 148, 0.14) !important;
+    }
+    :host ::ng-deep .pill-field .mdc-notched-outline__leading,
+    :host ::ng-deep .pill-field .mdc-notched-outline__notch,
+    :host ::ng-deep .pill-field .mdc-notched-outline__trailing {
+      border-color: rgba(90, 118, 148, 0.22) !important;
+    }
+    .main-action {
+      height: 48px;
+      margin-top: 8px;
+      border-radius: 10px !important;
+      font-weight: 600;
+      color: #f5f6f8 !important;
+      background: linear-gradient(135deg, #3d5068 0%, #4a6741 100%) !important;
+      box-shadow: 0 6px 18px rgba(61,80,104,0.3);
+    }
+    .login-link {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      font-size: 0.875rem;
+      color: #5a7694 !important;
     }
   `]
 })
@@ -135,33 +195,17 @@ export class RegisterComponent {
     console.log('📤 Registrando usuario:', registerData);
 
     this.authService.register(registerData).subscribe({
-      next: (response) => {
+      next: () => {
         this.loading = false;
-        console.log('📥 Respuesta del servidor:', response);
-
-        // ✅ Manejar respuesta como texto
-        if (typeof response === 'string') {
-          this.snackBar.open('✅ ' + response, 'Cerrar', { duration: 3000 });
-          this.router.navigate(['/login']);
-        } else {
-          this.snackBar.open('✅ Registro exitoso', 'Cerrar', { duration: 3000 });
-          this.router.navigate(['/login']);
-        }
+        this.snackBar.open('✅ Registro exitoso. Inicia sesión con tu email.', 'Cerrar', { duration: 3000 });
+        this.router.navigate(['/login']);
       },
       error: (error) => {
         this.loading = false;
         console.error('Error al registrar:', error);
-
-        // ✅ Si el error es 200 pero con texto, es éxito
-        if (error.status === 200 && typeof error.error === 'string') {
-          this.snackBar.open('✅ ' + error.error, 'Cerrar', { duration: 3000 });
-          this.router.navigate(['/login']);
-          return;
-        }
-
         const msg = error.error?.message || error.error || 'Error al registrar usuario';
         this.snackBar.open('❌ ' + msg, 'Cerrar', { duration: 3000 });
-      }
+      },
     });
   }
 }

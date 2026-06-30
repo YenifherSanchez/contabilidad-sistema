@@ -8,6 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ClienteService } from '../../../../../core/services/cliente.service';
 import { Cliente } from '../../../../../core/models/cliente.interface';
+import { apiErrorMessage } from '../../../../../core/utils/http.util';
 
 @Component({
   selector: 'app-cliente-form-dialog',
@@ -26,9 +27,11 @@ import { Cliente } from '../../../../../core/models/cliente.interface';
       <form [formGroup]="form" class="form-container">
         <mat-form-field appearance="fill" class="full-width">
           <mat-label>RUC</mat-label>
-          <input matInput formControlName="ruc" placeholder="20123456789" />
+          <input matInput formControlName="ruc" placeholder="20123456789" maxlength="11" />
+          <mat-hint>11 dígitos numéricos</mat-hint>
           <mat-error *ngIf="form.get('ruc')?.invalid && form.get('ruc')?.touched">
-            RUC es obligatorio
+            <span *ngIf="form.get('ruc')?.errors?.['required']">RUC es obligatorio</span>
+            <span *ngIf="form.get('ruc')?.errors?.['pattern']">El RUC debe tener exactamente 11 dígitos</span>
           </mat-error>
         </mat-form-field>
 
@@ -56,6 +59,15 @@ import { Cliente } from '../../../../../core/models/cliente.interface';
         <mat-form-field appearance="fill" class="full-width">
           <mat-label>Dirección</mat-label>
           <input matInput formControlName="direccion" placeholder="Av. Principal 123" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width" *ngIf="!data.cliente">
+          <mat-label>Contraseña portal</mat-label>
+          <input matInput formControlName="password" type="password" placeholder="Mínimo 6 caracteres" />
+          <mat-hint>El cliente usará esta contraseña para ingresar al portal</mat-hint>
+          <mat-error *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+            Mínimo 6 caracteres
+          </mat-error>
         </mat-form-field>
       </form>
     </mat-dialog-content>
@@ -96,11 +108,12 @@ export class ClienteFormDialogComponent {
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: { cliente?: Cliente }) {
     this.form = this.fb.group({
-      ruc: [data.cliente?.ruc || '', [Validators.required]],
+      ruc: [data.cliente?.ruc || '', [Validators.required, Validators.pattern(/^\d{11}$/)]],
       razonSocial: [data.cliente?.razonSocial || '', [Validators.required]],
       email: [data.cliente?.email || '', [Validators.required, Validators.email]],
       telefono: [data.cliente?.telefono || ''],
       direccion: [data.cliente?.direccion || ''],
+      password: ['Cliente123!', [Validators.minLength(6)]],
     });
   }
 
@@ -112,7 +125,17 @@ export class ClienteFormDialogComponent {
     if (this.form.invalid) return;
 
     this.loading = true;
-    const clienteData = this.form.value;
+    const raw = this.form.getRawValue();
+    const clienteData: Record<string, unknown> = {
+      ruc: String(raw.ruc).trim(),
+      razonSocial: String(raw.razonSocial).trim(),
+      email: String(raw.email).trim(),
+      telefono: raw.telefono ? String(raw.telefono).trim() : '',
+      direccion: raw.direccion ? String(raw.direccion).trim() : '',
+    };
+    if (!this.data.cliente && raw.password) {
+      clienteData['password'] = String(raw.password).trim();
+    }
 
     const request = this.data.cliente
       ? this.clienteService.updateCliente(this.data.cliente.id, clienteData)
@@ -121,13 +144,16 @@ export class ClienteFormDialogComponent {
     request.subscribe({
       next: () => {
         this.loading = false;
-        this.snackBar.open('✅ Cliente guardado correctamente', 'Cerrar', { duration: 3000 });
+        const msg = this.data.cliente
+          ? 'Cliente guardado correctamente'
+          : 'Cliente creado. Puede ingresar al portal con su email y contraseña.';
+        this.snackBar.open('✅ ' + msg, 'Cerrar', { duration: 4000 });
         this.dialogRef.close(true);
       },
       error: (err) => {
         this.loading = false;
         console.error('Error al guardar cliente:', err);
-        this.snackBar.open('❌ Error al guardar cliente', 'Cerrar', { duration: 3000 });
+        this.snackBar.open('❌ ' + apiErrorMessage(err, 'Error al guardar cliente'), 'Cerrar', { duration: 5000 });
       },
     });
   }

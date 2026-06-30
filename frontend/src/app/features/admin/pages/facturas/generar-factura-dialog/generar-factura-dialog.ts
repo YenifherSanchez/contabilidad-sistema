@@ -11,6 +11,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { FacturaService } from '../../../../../core/services/factura.service';
 import { ClienteService } from '../../../../../core/services/cliente.service';
 import { Cliente } from '../../../../../core/models/cliente.interface';
+import { apiErrorMessage } from '../../../../../core/utils/http.util';
 
 @Component({
   selector: 'app-generar-factura-dialog',
@@ -239,7 +240,7 @@ export class GenerarFacturaDialogComponent implements OnInit {
       error: (error) => {
         this.loading = false;
         console.error('Error al generar factura:', error);
-        this.snackBar.open('❌ Error al generar factura', 'Cerrar', { duration: 3000 });
+        this.snackBar.open('❌ ' + apiErrorMessage(error, 'Error al generar factura'), 'Cerrar', { duration: 5000 });
       },
     });
   }

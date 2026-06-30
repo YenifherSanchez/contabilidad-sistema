@@ -1,8 +1,11 @@
 package com.contabilidad.paymentproof.controller;
 
 import com.contabilidad.paymentproof.dto.PaymentProofResponse;
+import com.contabilidad.paymentproof.dto.RejectProofRequest;
 import com.contabilidad.paymentproof.service.PaymentProofService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -44,7 +47,30 @@ public class PaymentProofController {
     }
 
     @PutMapping("/{id}/rechazar")
-    public ResponseEntity<PaymentProofResponse> rechazar(@PathVariable Long id, @RequestParam String comentario) {
-        return ResponseEntity.ok(service.rechazarComprobante(id, comentario));
+    public ResponseEntity<PaymentProofResponse> rechazar(
+            @PathVariable Long id,
+            @RequestParam(required = false) String comentario,
+            @RequestBody(required = false) RejectProofRequest body) {
+        String motivo = comentario;
+        if ((motivo == null || motivo.isBlank()) && body != null && body.comentario() != null) {
+            motivo = body.comentario();
+        }
+        if (motivo == null || motivo.isBlank()) {
+            motivo = "Rechazado por el contador";
+        }
+        return ResponseEntity.ok(service.rechazarComprobante(id, motivo.trim()));
+    }
+
+    @GetMapping({"/descargar/{id}", "/{id}/descargar"})
+    public ResponseEntity<byte[]> descargar(@PathVariable Long id) {
+        try {
+            byte[] contenido = service.descargarComprobante(id);
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=comprobante_" + id + ".pdf")
+                    .contentType(MediaType.APPLICATION_PDF)
+                    .body(contenido);
+        } catch (Exception e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 }

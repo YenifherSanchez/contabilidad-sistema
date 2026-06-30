@@ -19,15 +19,15 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        // Permitir actuator sin autenticación
                         .requestMatchers("/actuator/**").permitAll()
-                        // GET públicos para consultas internas
-                        .requestMatchers(HttpMethod.GET, "/api/proofs/pendientes").hasAnyRole("ADMIN", "CONTADOR", "INTERNAL")
-                        .requestMatchers(HttpMethod.GET, "/api/proofs/cliente/{clienteId}").hasAnyRole("ADMIN", "CONTADOR", "USUARIO", "INTERNAL")
-                        // POST requiere autenticación de USUARIO (cliente)
-                        .requestMatchers(HttpMethod.POST, "/api/proofs").hasAnyRole("USUARIO", "INTERNAL")                        // PUT requiere ADMIN o CONTADOR
-                        .requestMatchers(HttpMethod.PUT, "/api/proofs/{id}/aprobar").hasAnyRole("ADMIN", "CONTADOR")
-                        .requestMatchers(HttpMethod.PUT, "/api/proofs/{id}/rechazar").hasAnyRole("ADMIN", "CONTADOR")
+                        .requestMatchers(HttpMethod.GET, "/api/proofs/**")
+                        .hasAnyRole("ADMIN", "CONTADOR", "USUARIO", "INTERNAL")
+                        .requestMatchers(HttpMethod.POST, "/api/proofs")
+                        .hasAnyRole("USUARIO", "INTERNAL")
+                        .requestMatchers(HttpMethod.PUT, "/api/proofs/*/aprobar")
+                        .hasAnyRole("ADMIN", "CONTADOR")
+                        .requestMatchers(HttpMethod.PUT, "/api/proofs/*/rechazar")
+                        .hasAnyRole("ADMIN", "CONTADOR")
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

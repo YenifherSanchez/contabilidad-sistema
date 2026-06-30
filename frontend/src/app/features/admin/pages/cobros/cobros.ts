@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
 import { NavbarComponent } from '../../../../shared/components/navbar/navbar';
@@ -12,6 +13,7 @@ import { CobroService } from '../../../../core/services/cobro.service';
 import { FacturaService } from '../../../../core/services/factura.service';
 import { Cobro } from '../../../../core/models/cobro.interface';
 import { RegistrarCobroDialogComponent } from './registrar-cobro-dialog/registrar-cobro-dialog';
+import { apiErrorMessage } from '../../../../core/utils/http.util';
 
 @Component({
   selector: 'app-cobros',
@@ -23,6 +25,7 @@ import { RegistrarCobroDialogComponent } from './registrar-cobro-dialog/registra
     MatIconModule,
     MatCardModule,
     MatProgressSpinnerModule,
+    MatDialogModule,
     NavbarComponent,
   ],
   template: `
@@ -181,7 +184,7 @@ export class CobrosComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error al cargar cobros:', error);
-        this.snackBar.open('❌ Error al cargar cobros', 'Cerrar', { duration: 3000 });
+        this.snackBar.open('❌ ' + apiErrorMessage(error, 'Error al cargar cobros'), 'Cerrar', { duration: 5000 });
         this.loading = false;
         this.cdr.detectChanges();
       },

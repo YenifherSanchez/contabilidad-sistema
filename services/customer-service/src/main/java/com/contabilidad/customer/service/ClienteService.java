@@ -20,7 +20,7 @@ public interface ClienteService {
 
     Optional<Cliente> getClienteByRuc(String ruc);
 
-    Cliente createCliente(ClienteRequest request);
+    Cliente createCliente(ClienteRequest request, String authorizationHeader);
 
     Cliente updateCliente(Long id, ClienteRequest request);
 

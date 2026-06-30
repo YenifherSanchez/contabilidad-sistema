@@ -1,8 +1,10 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { Factura, FacturaRequest, GenerarFacturaRequest } from '../models/factura.interface';
+import { asArray } from '../utils/http.util';
 
 @Injectable({ providedIn: 'root' })
 export class FacturaService {
@@ -12,12 +14,20 @@ export class FacturaService {
   // ✅ getFacturas con clienteId opcional
   getFacturas(clienteId?: number): Observable<Factura[]> {
     const url = clienteId ? `${this.apiUrl}?clienteId=${clienteId}` : this.apiUrl;
-    console.log('📡 FacturaService - URL:', url);
-    return this.http.get<Factura[]>(url);
+    return this.http.get<unknown>(url).pipe(map((response) => asArray<Factura>(response)));
   }
 
   getFacturasPorCliente(clienteId: number): Observable<Factura[]> {
-    return this.http.get<Factura[]>(`${this.apiUrl}?clienteId=${clienteId}`);
+    return this.http.get<unknown>(`${this.apiUrl}?clienteId=${clienteId}`).pipe(map((response) => asArray<Factura>(response)));
+  }
+
+  getMisFacturas(): Observable<Factura[]> {
+    return this.http.get<unknown>(`${environment.apiUrl}/api/portal/facturas`).pipe(
+      map((response) => asArray<Factura>(response)),
+      catchError(() =>
+        this.http.get<unknown>(this.apiUrl).pipe(map((response) => asArray<Factura>(response))),
+      ),
+    );
   }
 
   getFactura(id: number): Observable<Factura> {

@@ -17,25 +17,31 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
-  rabbitmq:
-    host: localhost
-    port: 5672
-    username: guest
-    password: guest
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
 
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:7081/eureka
-    fetch-registry: true
-    register-with-eureka: true
+rabbitmq:
+  enabled: false
 
 minio:
+  enabled: false
   endpoint: http://localhost:9000
   accessKey: minioadmin
   secretKey: minioadmin
   bucket: facturas
 
+storage:
+  local-path: ./storage/facturas
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: http://localhost:7081/eureka
+    register-with-eureka: true
+    fetch-registry: true
+    
 logging:
   file:
     path: ./logs

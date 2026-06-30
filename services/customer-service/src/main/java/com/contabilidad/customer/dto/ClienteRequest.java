@@ -27,4 +27,7 @@ public class ClienteRequest {
     private String direccionFiscal;
     private String emailFactura;
     private Long userId;
+
+    /** Contraseña para acceso al portal (solo al crear). Si no se envía, se usa una por defecto. */
+    private String password;
 }

@@ -5,6 +5,7 @@ export interface PaymentProof {
   rutaArchivo: string;
   estado: 'PENDIENTE' | 'APROBADO' | 'RECHAZADO';
   fechaSubida: string;
+  comentario?: string;
   observaciones?: string;
 }
 

@@ -6,8 +6,11 @@
 
 body {
   font-family: 'Roboto', sans-serif;
-  background-color: #f0f2f5;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  background-attachment: fixed;
   min-height: 100vh;
+  color: #334155;
+  font-size: 0.9375rem;
 }
 
 .container {

@@ -5,6 +5,7 @@ import com.contabilidad.customer.dto.ClienteResponse;
 import com.contabilidad.customer.entity.Cliente;
 import com.contabilidad.customer.entity.Contador;
 import com.contabilidad.customer.repository.ContadorRepository;
+import com.contabilidad.customer.repository.ClienteRepository;
 import com.contabilidad.customer.service.ClienteService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +27,7 @@ public class ClienteController {
 
     private final ClienteService clienteService;
     private final ContadorRepository contadorRepository;
+    private final ClienteRepository clienteRepository;
 
     // ✅ LISTAR CLIENTES CON PAGINACIÓN Y FILTROS
     @GetMapping
@@ -136,17 +138,26 @@ public class ClienteController {
 
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN','CONTADOR')")
-    public ResponseEntity<ClienteResponse> create(@Valid @RequestBody ClienteRequest request, Authentication auth) {
+    public ResponseEntity<ClienteResponse> create(
+            @Valid @RequestBody ClienteRequest request,
+            Authentication auth,
+            @RequestHeader("Authorization") String authorization) {
         Long userId = (Long) auth.getPrincipal();
         String rol = auth.getAuthorities().iterator().next().getAuthority().replace("ROLE_", "");
 
         if ("CONTADOR".equals(rol)) {
-            Contador contador = contadorRepository.findByUserId(userId)
-                    .orElseThrow(() -> new RuntimeException("Contador no encontrado"));
-            // No se asigna contador en el request, se hará en el servicio si es necesario
+            contadorRepository.findByUserId(userId)
+                    .orElseThrow(() -> new RuntimeException("Contador no encontrado. Contacte al administrador."));
         }
 
-        Cliente cliente = clienteService.createCliente(request);
+        Cliente cliente = clienteService.createCliente(request, authorization);
+
+        if ("CONTADOR".equals(rol)) {
+            Contador contador = contadorRepository.findByUserId(userId).orElseThrow();
+            cliente.setContador(contador);
+            cliente = clienteRepository.save(cliente);
+        }
+
         return ResponseEntity.ok(clienteService.mapToResponse(cliente));
     }
 

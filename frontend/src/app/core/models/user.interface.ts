@@ -23,3 +23,9 @@ export interface RegisterRequest {
   nombre?: string;
   rol?: 'ADMIN' | 'CONTADOR' | 'USUARIO';
 }
+
+export interface AuthUserResponse {
+  userId: number;
+  email: string;
+  rol: string;
+}

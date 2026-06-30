@@ -1,10 +1,11 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
 import { environment } from '../../../environments/environment';
-import { LoginRequest, LoginResponse, User, RegisterRequest } from '../models/user.interface';
+import { LoginRequest, LoginResponse, User, RegisterRequest, AuthUserResponse } from '../models/user.interface';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -39,12 +40,31 @@ export class AuthService {
       .pipe(tap((response) => this.handleAuthResponse(response)));
   }
 
-  register(userData: RegisterRequest): Observable<string> {
-    console.log('📤 Registrando usuario:', userData);
-    // ✅ CORREGIDO: usar this.apiUrl directamente (ya incluye /auth)
-    return this.http.post(`${this.apiUrl}/signup`, userData, {
-      responseType: 'text',
+  register(userData: RegisterRequest): Observable<AuthUserResponse> {
+    return this.http.post<AuthUserResponse>(`${this.apiUrl}/signup`, {
+      ...userData,
+      rol: userData.rol || 'USUARIO',
     });
+  }
+
+  registerWithRole(userData: RegisterRequest): Observable<AuthUserResponse> {
+    return this.http.post<AuthUserResponse>(`${this.apiUrl}/register`, userData).pipe(
+      map((response) => ({
+        userId: response.userId ?? (response as unknown as { id?: number }).id ?? 0,
+        email: response.email,
+        rol: response.rol,
+      })),
+    );
+  }
+
+  lookupUserByEmail(email: string): Observable<AuthUserResponse> {
+    return this.http.get<AuthUserResponse>(`${this.apiUrl}/users/lookup`, { params: { email } }).pipe(
+      map((response) => ({
+        userId: response.userId ?? (response as unknown as { id?: number }).id ?? 0,
+        email: response.email,
+        rol: response.rol,
+      })),
+    );
   }
 
   private handleAuthResponse(response: any): void {

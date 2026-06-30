@@ -23,6 +23,9 @@ public class SecurityConfig {
                         .hasAnyRole("ADMIN", "CONTADOR", "USUARIO", "INTERNAL")
                         // POST requiere autenticación (luego @PreAuthorize filtrará por rol)
                         .requestMatchers(HttpMethod.POST, "/api/clientes").authenticated()
+                        // Contadores: GET y POST requieren ADMIN
+                        .requestMatchers(HttpMethod.GET, "/api/contadores").hasAnyRole("ADMIN", "CONTADOR")
+                        .requestMatchers(HttpMethod.POST, "/api/contadores").hasRole("ADMIN")
                         .requestMatchers("/actuator/prometheus", "/actuator/health", "/actuator/metrics").permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

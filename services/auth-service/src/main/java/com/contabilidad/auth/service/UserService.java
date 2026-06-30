@@ -6,5 +6,5 @@ import java.util.Optional;
 public interface UserService {
     Optional<Usuario> findByEmail(String email);
     boolean existsByEmail(String email);
-    void registerUser(String email, String password, Usuario.Rol rol);
+    Usuario registerUser(String email, String password, Usuario.Rol rol);
 }

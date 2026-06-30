@@ -19,14 +19,20 @@ public class DataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (userRepository.findByEmail("admin@empresa.com").isEmpty()) {
-            Usuario admin = new Usuario();
-            admin.setEmail("admin@empresa.com");
-            admin.setPasswordHash(passwordEncoder.encode("admin123"));
-            admin.setRol(Usuario.Rol.ADMIN);
-            admin.setEnabled(true);
-            userRepository.save(admin);
-            System.out.println("✅ Usuario ADMIN creado por defecto");
+        createIfMissing("admin@empresa.com", Usuario.Rol.ADMIN);
+        createIfMissing("contador@empresa.com", Usuario.Rol.CONTADOR);
+        createIfMissing("user@empresa.com", Usuario.Rol.USUARIO);
+    }
+
+    private void createIfMissing(String email, Usuario.Rol rol) {
+        if (userRepository.findByEmail(email).isEmpty()) {
+            Usuario user = new Usuario();
+            user.setEmail(email);
+            user.setPasswordHash(passwordEncoder.encode("admin123"));
+            user.setRol(rol);
+            user.setEnabled(true);
+            userRepository.save(user);
+            System.out.println("✅ Usuario " + rol + " creado: " + email);
         }
     }
 }

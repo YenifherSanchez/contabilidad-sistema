@@ -27,7 +27,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/login").permitAll()
                         .requestMatchers("/auth/register").authenticated()
-                        .requestMatchers("/auth/signup").permitAll()   // ← nuevo
+                        .requestMatchers("/auth/signup").permitAll()
+                        .requestMatchers("/auth/users/lookup").permitAll()
                         .requestMatchers("/auth/me").authenticated()
                         .anyRequest().permitAll()
                 )

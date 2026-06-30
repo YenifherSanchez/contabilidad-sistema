@@ -1,5 +1,8 @@
 package com.contabilidad.customer.service.impl;
 
+import com.contabilidad.customer.client.AuthClient;
+import com.contabilidad.customer.dto.AuthRegisterRequest;
+import com.contabilidad.customer.dto.AuthUserResponse;
 import com.contabilidad.customer.dto.ClienteRequest;
 import com.contabilidad.customer.dto.ClienteResponse;
 import com.contabilidad.customer.entity.Cliente;
@@ -8,6 +11,7 @@ import com.contabilidad.customer.service.ClienteService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +23,7 @@ import java.util.Optional;
 public class ClienteServiceImpl implements ClienteService {
 
     private final ClienteRepository clienteRepository;
+    private final AuthClient authClient;
 
     @Override
     public Page<Cliente> findAllWithFilters(String ruc, String razonSocial, String email, Pageable pageable) {
@@ -47,16 +52,19 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     @Transactional
-    public Cliente createCliente(ClienteRequest request) {
-        // ✅ Verificar RUC único
+    public Cliente createCliente(ClienteRequest request, String authorizationHeader) {
         clienteRepository.findByRuc(request.getRuc()).ifPresent(c -> {
             throw new RuntimeException("El RUC " + request.getRuc() + " ya está registrado");
         });
 
-        // ✅ Verificar email único
         clienteRepository.findByEmail(request.getEmail()).ifPresent(c -> {
             throw new RuntimeException("El email " + request.getEmail() + " ya está registrado");
         });
+
+        Long userId = request.getUserId();
+        if (userId == null) {
+            userId = crearUsuarioPortal(request, authorizationHeader);
+        }
 
         Cliente cliente = new Cliente();
         cliente.setRuc(request.getRuc());
@@ -67,10 +75,27 @@ public class ClienteServiceImpl implements ClienteService {
         cliente.setDireccion(request.getDireccion());
         cliente.setDireccionFiscal(request.getDireccionFiscal());
         cliente.setEmailFactura(request.getEmailFactura());
-        cliente.setUserId(request.getUserId());
+        cliente.setUserId(userId);
         cliente.setActivo(true);
 
         return clienteRepository.save(cliente);
+    }
+
+    private Long crearUsuarioPortal(ClienteRequest request, String authorizationHeader) {
+        String password = (request.getPassword() != null && !request.getPassword().isBlank())
+                ? request.getPassword()
+                : "Cliente123!";
+
+        AuthRegisterRequest reg = new AuthRegisterRequest();
+        reg.setEmail(request.getEmail());
+        reg.setPassword(password);
+        reg.setRol("USUARIO");
+
+        ResponseEntity<AuthUserResponse> response = authClient.register(reg, authorizationHeader);
+        if (response.getBody() == null || response.getBody().getUserId() == null) {
+            throw new RuntimeException("No se pudo crear el usuario de acceso para el cliente");
+        }
+        return response.getBody().getUserId();
     }
 
     @Override
