@@ -2,6 +2,16 @@ spring:
   application:
     name: client-portal-service
   config:
-    import: optional:configserver:http://localhost:7071
+    import: optional:configserver:http://localhost:7071   # ← AGREGAR ESTO
   profiles:
     active: dev
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: http://localhost:7081/eureka
+    register-with-eureka: true
+    fetch-registry: true
+
+# ... resto de configuraciones

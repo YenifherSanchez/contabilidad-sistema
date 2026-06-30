@@ -13146,3 +13146,43 @@ Caused by: java.net.ConnectException: Connection refused: getsockopt
 2026-06-15T16:12:34.116-05:00  INFO 14228 --- [notification-audit-service] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-536] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [localhost:5672]
 2026-06-15T16:12:34.120-05:00 ERROR 14228 --- [notification-audit-service] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-536] o.s.a.r.l.SimpleMessageListenerContainer : Failed to check/redeclare auto-delete queue(s).
 2026-06-15T16:12:34.121-05:00  INFO 14228 --- [notification-audit-service] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-536] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [localhost:5672]
+2026-06-29T17:05:01.083-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] .c.n.NotificationAuditServiceApplication : Starting NotificationAuditServiceApplication using Java 17.0.12 with PID 24100 (C:\ContaDis\contabilidad-sistema\services\notification-audit-service\target\classes started by ASHER in C:\ContaDis\contabilidad-sistema\services\notification-audit-service)
+2026-06-29T17:05:01.090-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] .c.n.NotificationAuditServiceApplication : The following 1 profile is active: "dev"
+2026-06-29T17:05:01.240-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:7071
+2026-06-29T17:05:01.241-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=notification-audit-service, profiles=[default], label=null, version=null, state=null
+2026-06-29T17:05:01.243-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:7071
+2026-06-29T17:05:01.245-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=notification-audit-service, profiles=[dev], label=null, version=null, state=null
+2026-06-29T17:05:01.251-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-06-29T17:05:01.252-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-06-29T17:05:03.385-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-29T17:05:03.573-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 173 ms. Found 1 JPA repository interface.
+2026-06-29T17:05:04.386-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] o.s.cloud.context.scope.GenericScope     : BeanFactory id=d749bce0-9410-3f93-a9be-4dbf67e95969
+2026-06-29T17:05:05.812-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-06-29T17:05:05.832-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-29T17:05:05.833-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.53]
+2026-06-29T17:05:05.908-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-29T17:05:05.909-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4653 ms
+2026-06-29T17:05:06.391-05:00  WARN 24100 --- [notification-audit-service] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Failed to initialize dependency 'flyway' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'flyway' defined in class path resource [org/springframework/boot/autoconfigure/flyway/FlywayAutoConfiguration$FlywayConfiguration.class]: Failed to instantiate [org.flywaydb.core.Flyway]: Factory method 'flyway' threw exception with message: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/autoconfigure/jdbc/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: Failed to determine a suitable driver class
+2026-06-29T17:05:06.395-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-06-29T17:05:06.433-05:00  INFO 24100 --- [notification-audit-service] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-06-29T17:05:06.457-05:00 ERROR 24100 --- [notification-audit-service] [restartedMain] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Failed to configure a DataSource: 'url' attribute is not specified and no embedded datasource could be configured.
+
+Reason: Failed to determine a suitable driver class
+
+
+Action:
+
+Consider the following:
+	If you want an embedded database (H2, HSQL or Derby), please put it on the classpath.
+	If you have database settings to be loaded from a particular profile you may need to activate it (the profiles dev are currently active).
+
